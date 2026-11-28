@@ -1329,6 +1329,20 @@ button[onclick^="supprimerItem"], .btn-sortir-lot, #missionBadge button {
   #stockConfigTable td.f-suivi .lib-suivi { font-size: .85rem; font-weight: 700; color: var(--brun); }
 }
 
+/* ══ STOCK ET FICHES EN TABLEAU (PC, paysage) : tenir dans la colonne de l'app (860 px)
+   sans défilement horizontal — en-têtes sur deux lignes, marges de cellules réduites. */
+@media (min-width: 1001px) {
+  table.data-table.stock-table th, table#stockConfigTable th { white-space: normal; vertical-align: bottom; padding: 10px 7px; line-height: 1.25; letter-spacing: 0; font-size: .7rem; }
+  table.data-table.stock-table td, table#stockConfigTable td { padding: 8px 7px; }
+  table.data-table.stock-table th:first-child, table.data-table.stock-table td:first-child, table#stockConfigTable th:first-child, table#stockConfigTable td:first-child { padding-left: 12px; }
+  .stock-table td.c-alerte, .stock-table td.c-cmd { white-space: normal !important; }
+  .stock-table td.c-cmd .badge, .stock-table td.c-alerte .badge { white-space: normal; display: inline-block; line-height: 1.3; }
+  .stock-table td.c-cmd { min-width: 0; }
+  #stockConfigTable .stock-input { width: 68px; padding: 5px 4px; }
+  #stockConfigTable .stock-input[data-champ=prixLAK] { width: 84px; }
+  #stockConfigTable select.stock-input { min-width: 0 !important; width: 92px; }
+}
+
 /* ── Étapes numérotées (aide sauvegarde) ── */
 .etape { display: flex; gap: 10px; align-items: flex-start; }
 .etape-num { background: #1a73e8; color: #fff; border-radius: 50%; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; font-size: .75rem; font-weight: 700; flex-shrink: 0; }
@@ -2452,12 +2466,12 @@ button[onclick^="supprimerItem"], .btn-sortir-lot, #missionBadge button {
       <thead>
         <tr>
           <th>Médicament</th>
-          <th style="min-width:90px">Unité</th>
+          <th>Unité</th>
           <th style="text-align:center">Suivi</th>
-          <th style="min-width:85px">Stock minimal</th>
-          <th style="min-width:85px">Stock confort</th>
-          <th style="min-width:90px">Prix France (€)</th>
-          <th style="min-width:105px">Prix Laos (kips)</th>
+          <th>Stock minimal</th>
+          <th>Stock confort</th>
+          <th>Prix France (€)</th>
+          <th>Prix Laos (kips)</th>
         </tr>
       </thead>
       <tbody id="stockConfigBody"></tbody>
