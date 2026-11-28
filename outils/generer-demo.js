@@ -44,8 +44,16 @@ remplacer('<meta name="apple-mobile-web-app-title" content="Médecins Pakbeng">'
 remplacer('<meta name="theme-color" content="#2E6B3E">', '<meta name="theme-color" content="#c96b2a">');
 remplacer('<style>', '<style>\n/* ── ENTRAÎNEMENT : bandeau orange pour ne jamais confondre avec la vraie application ── */\n' +
   '.header { background: linear-gradient(135deg, #c96b2a 0%, #96251e 100%) !important; }\n' +
-  '#btnEntrainement { display: inline-flex !important; background: #fff !important; color: #96251e !important; font-weight: 800; }\n');
-remplacer('<button class="btn-back" id="btnPlus"', '<button class="btn-back" id="btnEntrainement" onclick="menuEntrainement()">🎓 Entraînement</button>\n    <button class="btn-back" id="btnPlus"');
+  '#btnEntrainement { display: inline-flex !important; background: #fff !important; color: #96251e !important; font-weight: 800; }\n' +
+  '.header { flex-wrap: wrap; row-gap: 8px; }\n' +
+  '.pastille-demo { display: inline-block; background: #fff; color: #96251e; font-weight: 800; font-size: .72rem; letter-spacing: .08em; padding: 2px 9px; border-radius: 999px; margin-bottom: 3px; }\n' +
+  '.bandeau-demo { flex: 0 0 calc(100% + 40px); margin: 0 -20px -14px; padding: 6px 20px; background: #2c1a0e; color: #fdf3e8; font-size: .8rem; font-weight: 700; text-align: center; }\n' +
+  '@media (max-width: 520px) { .lib-entrainement { display: none; } }\n');
+remplacer('<div class="header-titles" style="flex:1;min-width:0">',
+  '<div class="header-titles" style="flex:1;min-width:0">\n    <span class="pastille-demo">DÉMO</span>');
+remplacer('  </div>\n</div>\n\n<div class="app">',
+  '  </div>\n  <div class="bandeau-demo">🎓 Version d\'entraînement — patients et stock fictifs</div>\n</div>\n\n<div class="app">');
+remplacer('<button class="btn-back" id="btnPlus"', '<button class="btn-back" id="btnEntrainement" onclick="menuEntrainement()" title="Entraînement">🎓<span class="lib-entrainement"> Entraînement</span></button>\n    <button class="btn-back" id="btnPlus"');
 remplacer("const SOURCES_XLSX = ['lib/xlsx.full.min.js'", "const SOURCES_XLSX = ['../lib/xlsx.full.min.js'");
 
 // 3. Sauvegardes : nommées et marquées « DEMO »
