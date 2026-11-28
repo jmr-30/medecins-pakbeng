@@ -1259,33 +1259,74 @@ button[onclick^="supprimerItem"], .btn-sortir-lot, #missionBadge button {
   min-height: 40px !important; min-width: 44px; padding: 8px 12px !important; font-size: .8rem !important;
 }
 
-/* ══ VUE STOCK EN CARTES (tablette en hauteur, téléphone) ═════════════════ */
-@media (max-width: 900px) {
+/* ══ VUE STOCK EN CARTES (tablette en portrait, téléphone) ══════════════
+   Même tableau que sur PC : seule la présentation change sous 1000 px de large.
+   .carte-seul = visible seulement en cartes ; .table-seul = seulement en tableau. */
+.carte-seul { display: none; }
+.stock-table td.c-detail { display: none; }
+@media (max-width: 1000px) {
+  .carte-seul { display: revert; }
+  .table-seul { display: none !important; }
   .stock-wrapper { overflow: visible; background: none; box-shadow: none; border: none; }
   .stock-table, .stock-table tbody { display: block; width: 100%; }
   .stock-table thead { display: none; }
-  .stock-table tr.stock-mol-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; background: var(--creme);
-    border: 1px solid var(--sable-fonce); border-radius: var(--radius); box-shadow: var(--ombre-card); padding: 12px 14px; margin-top: 10px; }
+  .stock-table tr.stock-mol-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; background: var(--creme); cursor: pointer !important;
+    border: 1px solid var(--sable-fonce); border-radius: var(--radius); box-shadow: var(--ombre-card); padding: 10px 14px; margin-top: 8px; }
+  .stock-table tr.stock-mol-row.ouvert { border-color: var(--brun-clair); }
   .stock-table tr.stock-lot-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 0 6px; padding: 8px 12px;
     border-left: 3px solid var(--sable-fonce); border-bottom: 1px solid var(--gris-ligne); }
   .stock-table td { display: block; border: none !important; padding: 0 !important; text-align: left !important; background: transparent !important; }
   .stock-table td.vide { display: none; }
-  .stock-table tr.stock-mol-row td.c-lot.multi { display: none; }
-  .stock-table td.c-nom { flex: 1 1 60%; font-size: .95rem !important; padding-left: 0 !important; }
+  /* 1re ligne : molécule et nom commercial */
+  .stock-table td.c-nom { order: 1; flex: 1 1 auto; font-size: .95rem !important; padding-left: 0 !important; }
+  .stock-table tr.stock-mol-row td.c-nom { flex-basis: 100%; }
+  .stock-table .princeps { display: inline; font-weight: 400; font-style: italic; font-size: .82rem; color: var(--brun-clair); margin-left: 6px; }
   .stock-table tr.stock-lot-row td.c-nom { font-size: .84rem !important; }
-  .stock-table td.c-stock { flex: 0 0 auto; margin-left: auto; font-size: 1.5rem !important; line-height: 1; text-align: right !important; }
+  /* 2e ligne : stock, péremption, alerte… et Sortir à droite */
+  .stock-table td.c-stock { order: 2; font-size: 1.35rem !important; line-height: 1.1; }
+  .stock-table td.c-stock div { display: inline; margin-left: 6px; font-size: .74rem !important; }
   .stock-table tr.stock-lot-row td.c-stock { font-size: 1rem !important; }
-  .stock-table td.c-lot { flex-basis: 100%; order: 3; font-size: .78rem !important; }
-  .stock-table td.c-lot::before { content: 'Lot : '; color: var(--brun-clair); }
-  .stock-table tr.stock-lot-row td.c-lot { flex-basis: auto; }
-  .stock-table tr.stock-lot-row td.c-lot::before { content: ''; }
-  .stock-table td.c-per { order: 4; font-size: .78rem !important; }
-  .stock-table td.c-per::before { content: 'Péremption : '; color: var(--brun-clair); }
-  .stock-table td.c-alerte { order: 5; }
-  .stock-table td.c-min, .stock-table td.c-con { order: 6; font-size: .78rem !important; }
-  .stock-table td.c-min::before, .stock-table td.c-con::before { content: attr(data-label) ' '; color: var(--brun-clair); }
-  .stock-table td.c-cmd { order: 7; margin-left: auto; }
+  .stock-table tr.stock-mol-row td.c-lot { display: none; }
+  .stock-table tr.stock-lot-row td.c-lot { order: 3; font-size: .78rem !important; }
+  .stock-table td.c-per { order: 3; font-size: .8rem !important; }
+  .stock-table td.c-per::before { content: attr(data-label) ' '; color: var(--brun-clair); }
+  .stock-table td.c-alerte { display: contents; }
+  .stock-table td.c-alerte > * { order: 4; }
+  .stock-table td.c-cmd { order: 5; }
+  .stock-table td.c-alerte > .btn-sortir-lot { order: 6; margin-left: auto !important; }
+  .stock-table td.c-min, .stock-table td.c-con { display: none; }
+  /* Détail, au toucher de la carte */
+  .stock-table tr.stock-mol-row.ouvert td.c-detail { display: block; order: 10; flex-basis: 100%; font-size: .82rem !important; color: var(--brun-doux);
+    border-top: 1px dashed var(--sable-fonce) !important; padding-top: 8px !important; line-height: 1.7; }
+  .stock-table td.c-detail b { color: var(--brun-clair); font-weight: 600; }
   .stock-table .lot-toggle { font-size: .9rem !important; }
+}
+
+/* ══ FICHES MÉDICAMENTS EN CARTES (même seuil que le stock) ══════════════
+   Carte : molécule, nom commercial, unité et suivi ; au toucher, panneau de modification. */
+#stockConfigTable td.f-resume { display: none; }
+@media (max-width: 1000px) {
+  #screen-stock_config .table-wrapper { overflow: visible; background: none; box-shadow: none; border: none; }
+  #stockConfigTable, #stockConfigTable tbody { display: block; width: 100%; }
+  #stockConfigTable thead { display: none; }
+  #stockConfigTable tr { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; background: var(--creme); cursor: pointer;
+    border: 1px solid var(--sable-fonce); border-radius: var(--radius); box-shadow: var(--ombre-card); padding: 10px 14px; margin-top: 8px; }
+  #stockConfigTable tr.ouvert { border-color: var(--brun-clair); cursor: default; }
+  #stockConfigTable td { display: none; border: none !important; padding: 0 !important; background: transparent !important; }
+  #stockConfigTable td.f-nom { display: block; flex: 1 1 60%; font-size: .92rem !important; cursor: pointer; }
+  #stockConfigTable td.f-nom::before { content: '▶'; color: var(--brun-clair); font-size: .75rem; margin-right: 6px; }
+  #stockConfigTable tr.ouvert td.f-nom::before { content: '▼'; }
+  #stockConfigTable td.f-resume { display: block; flex: 0 0 auto; margin-left: auto; text-align: right; font-size: .8rem; color: var(--brun-doux); cursor: pointer; }
+  /* Panneau de modification : 2 colonnes, chaque champ avec son libellé */
+  #stockConfigTable tr.ouvert td.f-champ { display: flex; flex-direction: column; gap: 4px; flex: 1 1 calc(50% - 14px); font-size: .78rem; color: var(--brun-clair); }
+  #stockConfigTable tr.ouvert td.f-champ::before { content: attr(data-label); font-weight: 700; }
+  #stockConfigTable tr.ouvert td.f-unite { margin-top: 6px; padding-top: 10px !important; border-top: 1px dashed var(--sable-fonce) !important; }
+  #stockConfigTable tr.ouvert td.f-suivi { margin-top: 6px; padding-top: 10px !important; border-top: 1px dashed var(--sable-fonce) !important; }
+  #stockConfigTable tr.ouvert td.f-champ .stock-input { width: 100%; min-height: 44px; font-size: .95rem; }
+  #stockConfigTable tr.ouvert td.f-suivi { flex-direction: row; align-items: center; text-align: left !important; }
+  #stockConfigTable tr.ouvert td.f-suivi::before { content: ''; }
+  #stockConfigTable td.f-suivi .lab-suivi { display: flex; align-items: center; gap: 10px; cursor: pointer; min-height: 44px; }
+  #stockConfigTable td.f-suivi .lib-suivi { font-size: .85rem; font-weight: 700; color: var(--brun); }
 }
 
 /* ── Étapes numérotées (aide sauvegarde) ── */
@@ -6489,28 +6530,41 @@ async function chargerStock() {
 
     // Ligne molécule (rangée principale)
     const nbLots = lotsTries.length;
+    // Vue en cartes : 1re péremption parmi les lots encore en stock, et détail affiché au toucher
+    const prochainePer = nbLots > 1
+      ? (lotsTries.find(l => l.recu - l.delivre - l.detruit > 0 && parseDatePer(l.datePeremption)) || {}).datePeremption || ''
+      : '';
+    const detail = [
+      nbLots === 1 && lotsTries[0] ? `<div><b>Lot :</b> ${esc(lotsTries[0].lot !== '(sans lot)' ? lotsTries[0].lot : '(sans lot)')} · ${lotsTries[0].recu} reçus</div>` : '',
+      `<div><b>Seuils :</b> ${!suivi ? 'médicament non suivi' : (sMin == null && sCon == null) ? 'non renseignés'
+        : `min. ${sMin != null ? sMin : '—'} · confort ${sCon != null ? sCon : '—'}`}</div>`,
+      `<div><b>Prix :</b> ${[cfg.prixFR != null ? fmtEuro(cfg.prixFR) : '', cfg.prixLAK != null ? fmtKip(cfg.prixLAK) : ''].filter(Boolean).join(' · ') || 'non renseigné'}</div>`,
+      nbLots > 1 ? `<div><b>Lots :</b> ${nbLots}, détaillés ci-dessous</div>` : '',
+    ].join('');
     const trMol = document.createElement('tr');
     trMol.className = 'stock-mol-row';
     trMol.style.cursor = nbLots > 1 ? 'pointer' : 'default';
-    if (nbLots > 1) trMol.addEventListener('click', e => { if (!e.target.closest('button')) toggleLots(molIdx); });
+    trMol.addEventListener('click', e => { if (!e.target.closest('button')) ouvrirCarteStock(trMol, molIdx, nbLots); });
     trMol.setAttribute('data-mol', mol);
     trMol.setAttribute('data-mol-idx', molIdx);
     trMol.innerHTML = `
       <td class="c-nom" style="font-weight:700;font-size:.84rem;line-height:1.3">
-      ${nbLots > 1 ? `<span id="lot-toggle-${molIdx}" class="lot-toggle" style="margin-right:4px;color:var(--brun-clair);font-size:.75rem">▶</span>` : ''}
-        ${esc(mol)}${suivi ? '' : ' <span class="badge" style="background:#f5f7f8;color:#90a4ae;font-size:.62rem">non suivi</span>'}
+      <span id="lot-toggle-${molIdx}" class="lot-toggle${nbLots > 1 ? '' : ' carte-seul'}" style="margin-right:4px;color:var(--brun-clair);font-size:.75rem">▶</span>
+        ${esc(mol)}${suivi ? '' : ' <span class="badge" style="background:#f5f7f8;color:#90a4ae;font-size:.62rem">non suivi</span>'}${cfg.princeps ? `<span class="carte-seul princeps">${esc(cfg.princeps)}</span>` : ''}
       </td>
       <td class="c-stock" style="font-weight:800;color:${suivi ? stockColor : 'var(--brun-clair)'};font-size:1rem;text-align:center">${stockTotal}${uniteDe(mol) === 'plaquette' ? '<div style="font-size:.62rem;font-weight:600">plaq.</div>' : ''}${perimes > 0 ? `<div style="font-size:.62rem;font-weight:700;color:var(--rouge)">dont ${perimes} périmé${perimes > 1 ? 's' : ''}</div>` : ''}</td>
       <td class="c-lot${nbLots > 1 ? ' multi' : ''}" style="font-size:.75rem;color:var(--brun-doux);text-align:center">
         ${nbLots === 1 && lotsTries[0] ? `${lotsTries[0].lot !== '(sans lot)' ? lotsTries[0].lot : '—'}` : `${nbLots} lot${nbLots > 1 ? 's' : ''}`}
       </td>
-      <td class="c-per${nbLots === 1 && lotsTries[0]?.datePeremption ? '' : ' vide'}" style="font-size:.75rem;color:var(--brun-doux);text-align:center">
-        ${nbLots === 1 && lotsTries[0]?.datePeremption ? formatDateAffichage(lotsTries[0].datePeremption) : '—'}
+      <td class="c-per${(nbLots === 1 && lotsTries[0]?.datePeremption) || (nbLots > 1 && prochainePer) ? '' : ' vide'}" data-label="${nbLots > 1 ? '1re péremption :' : 'Péremption :'}" style="font-size:.75rem;color:var(--brun-doux);text-align:center">
+        ${nbLots === 1 && lotsTries[0]?.datePeremption ? formatDateAffichage(lotsTries[0].datePeremption)
+          : `<span class="table-seul">—</span>${prochainePer ? `<span class="carte-seul">${formatDateAffichage(prochainePer)}</span>` : ''}`}
       </td>
       <td class="c-alerte">${nbLots === 1 ? badgeAlerte(lotsTries[0]?.datePeremption, auj, dans60, alertesMol, mol, mol, lotsTries[0]?.lot, lotsTries[0] ? lotsTries[0].recu - lotsTries[0].delivre - lotsTries[0].detruit : 0) : '<span class="badge badge-blue">' + nbLots + ' lots</span>'}</td>
       <td class="c-min${sMin != null ? '' : ' vide'}" data-label="Min." style="text-align:center;font-size:.82rem;color:var(--brun-doux)">${sMin != null ? sMin : '—'}</td>
       <td class="c-con${sCon != null ? '' : ' vide'}" data-label="Confort" style="text-align:center;font-size:.82rem;color:var(--brun-doux)">${sCon != null ? sCon : '—'}</td>
-      <td class="c-cmd${aCommander != null ? '' : ' vide'}" style="text-align:center">${badgeCmd}</td>`;
+      <td class="c-cmd${aCommander != null ? '' : ' vide'}" style="text-align:center">${badgeCmd}</td>
+      <td class="c-detail">${detail}</td>`;
     tbody.appendChild(trMol);
 
     // Lignes lots détail (masquées par défaut si > 1 lot)
@@ -6600,12 +6654,12 @@ function filtrerStock() {
     // Filtre alerte — lire le contenu de la cellule alerte (5e colonne)
     let matchAlerte = true;
     if (alerte) {
-      const alerteCell = tr.querySelector('td:nth-child(5)')?.innerHTML || '';
+      const alerteCell = tr.querySelector('td.c-alerte')?.innerHTML || '';
       if (alerte === 'perime')    matchAlerte = alerteCell.includes('Périmé');
       if (alerte === 'bientot')   matchAlerte = alerteCell.includes('2 mois');
       if (alerte === 'commander') {
         // Chercher dans la dernière cellule (À commander)
-        const cmdCell = tr.querySelector('td:last-child')?.innerHTML || '';
+        const cmdCell = tr.querySelector('td.c-cmd')?.innerHTML || '';
         matchAlerte = cmdCell.includes('commander');
       }
     }
@@ -6620,6 +6674,7 @@ function filtrerStock() {
       lotRows.forEach(lr => {
         if (!show) lr.style.display = 'none';
       });
+      if (!show && tr.classList.contains('ouvert')) { tr.classList.remove('ouvert'); const ch = document.getElementById('lot-toggle-' + molIdx); if (ch) ch.textContent = '▶'; }
     }
 
     if (show) visible++;
@@ -6688,6 +6743,17 @@ function sortirLotPerimeBtn(btn) {
   sortirLotPerime(mol, lot, quantite, datePer);
 }
 
+// Toucher une carte (ou une ligne) du stock : ouvre le détail ; à plusieurs lots, déplie aussi les lots
+function ouvrirCarteStock(tr, idx, nbLots) {
+  const ouvert = tr.classList.toggle('ouvert');
+  if (nbLots > 1) {
+    const rows = document.querySelectorAll('.stock-lot-idx-' + idx);
+    rows.forEach(r => { r.style.display = ouvert ? '' : 'none'; });
+  }
+  const chevron = document.getElementById('lot-toggle-' + idx);
+  if (chevron) chevron.textContent = ouvert ? '▼' : '▶';
+}
+
 function toggleLots(idx) {
   const rows    = document.querySelectorAll('.stock-lot-idx-' + idx);
   const chevron = document.getElementById('lot-toggle-' + idx);
@@ -6695,6 +6761,8 @@ function toggleLots(idx) {
   const open = rows[0].style.display !== 'none';
   rows.forEach(r => { r.style.display = open ? 'none' : ''; });
   if (chevron) chevron.textContent = open ? '▶' : '▼';
+  const tr = document.querySelector(`#stockBody tr.stock-mol-row[data-mol-idx="${idx}"]`);
+  if (tr) tr.classList.toggle('ouvert', !open);
 }
 
 // ═══════════════════════════════════════════════════════════════════
@@ -6719,16 +6787,19 @@ function afficherStockConfig(molecules) {
     const num = (champ, v, pas) => `<input type="number" min="0" step="${pas}" placeholder="—" class="stock-input"
         data-champ="${champ}" value="${v != null ? v : ''}" onchange="majFiche(this)">`;
     tr.innerHTML = `
-      <td style="font-size:.84rem;font-weight:600;line-height:1.3;${cfg.suivi === false ? 'color:var(--brun-clair)' : ''}">${esc(mol)}${cfg.princeps ? `<div style="font-weight:400;font-style:italic;font-size:.78rem;color:var(--brun-clair)">${esc(cfg.princeps)}</div>` : ''}</td>
-      <td><select class="stock-input" data-champ="unite" onchange="majFiche(this)" style="min-width:90px">
+      <td class="f-nom" style="font-size:.84rem;font-weight:600;line-height:1.3;${cfg.suivi === false ? 'color:var(--brun-clair)' : ''}">${esc(mol)}${cfg.princeps ? `<div style="font-weight:400;font-style:italic;font-size:.78rem;color:var(--brun-clair)">${esc(cfg.princeps)}</div>` : ''}</td>
+      <td class="f-resume">${resumeFiche(cfg)}</td>
+      <td class="f-champ f-unite" data-label="Unité"><select class="stock-input" data-champ="unite" onchange="majFiche(this)" style="min-width:90px">
         <option value="unité"${(cfg.unite || 'unité') === 'unité' ? ' selected' : ''}>unité</option>
         <option value="plaquette"${cfg.unite === 'plaquette' ? ' selected' : ''}>plaquette</option></select></td>
-      <td style="text-align:center"><input type="checkbox" data-champ="suivi" ${cfg.suivi === false ? '' : 'checked'} onchange="majFiche(this)"
-        style="width:18px;height:18px;accent-color:var(--brique);cursor:pointer"></td>
-      <td>${num('stockMinimal', cfg.stockMinimal, 1)}</td>
-      <td>${num('stockConfort', cfg.stockConfort, 1)}</td>
-      <td>${num('prixFR', cfg.prixFR, 0.01)}</td>
-      <td>${num('prixLAK', cfg.prixLAK, 1)}</td>`;
+      <td class="f-champ f-suivi" data-label="Suivi" style="text-align:center"><label class="lab-suivi"><input type="checkbox" data-champ="suivi" ${cfg.suivi === false ? '' : 'checked'} onchange="majFiche(this)"
+        style="width:18px;height:18px;accent-color:var(--brique);cursor:pointer"><span class="carte-seul lib-suivi">Suivi (alertes et commande)</span></label></td>
+      <td class="f-champ" data-label="Stock minimal">${num('stockMinimal', cfg.stockMinimal, 1)}</td>
+      <td class="f-champ" data-label="Stock confort">${num('stockConfort', cfg.stockConfort, 1)}</td>
+      <td class="f-champ" data-label="Prix France (€)">${num('prixFR', cfg.prixFR, 0.01)}</td>
+      <td class="f-champ" data-label="Prix Laos (kips)">${num('prixLAK', cfg.prixLAK, 1)}</td>`;
+    // Vue en cartes : toucher le nom ou le résumé ouvre / ferme le panneau de modification
+    tr.querySelectorAll('td.f-nom, td.f-resume').forEach(td => td.addEventListener('click', () => tr.classList.toggle('ouvert')));
     tbody.appendChild(tr);
   });
 }
@@ -6750,10 +6821,19 @@ async function majFiche(el) {
   await dbPut('stock_config', cfg);
   _stockConfigs[mol] = cfg;
   if (champ === 'suivi') el.closest('tr').firstElementChild.style.color = el.checked ? '' : 'var(--brun-clair)';
+  const resume = el.closest('tr').querySelector('td.f-resume');
+  if (resume) resume.innerHTML = resumeFiche(cfg);
   if (champ === 'stockMinimal' || champ === 'stockConfort') {
     if (cfg.stockMinimal != null && cfg.stockConfort != null && cfg.stockConfort < cfg.stockMinimal)
       toast('⚠ Stock confort inférieur au stock minimal', 'error');
   }
+}
+
+// Résumé affiché sur la carte (vue tablette en portrait) : unité et suivi
+function resumeFiche(cfg) {
+  return `${esc(cfg.unite || 'unité')}<br>${cfg.suivi === false
+    ? '<span class="badge" style="background:#f5f7f8;color:#90a4ae;font-size:.68rem">non suivi</span>'
+    : '<span class="badge badge-ok" style="font-size:.68rem">✓ suivi</span>'}`;
 }
 
 // ── Accès simplifiés à la fiche ──
