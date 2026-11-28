@@ -4,7 +4,7 @@
 const { demarrer } = require('./commun');
 
 (async () => {
-  const t = await demarrer('vendredi', 'Tuto3_vendredi_envoyer_sauvegarde.mp4');
+  const t = await demarrer('vendredi');
   const { app, cadreApp, attendre, photo, legende, carton, cadre, defiler, toucher } = t;
 
   // Comme sur une tablette Android : pas de dossier de sauvegarde, menu de partage ; le partage se termine quand le carton a été lu

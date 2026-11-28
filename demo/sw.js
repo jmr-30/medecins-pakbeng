@@ -35,6 +35,8 @@ self.addEventListener('fetch', e => {
   // Version d'entraînement (dossier demo/) : elle a son propre service worker, celui-ci ne s'en mêle pas
   if (url.origin === location.origin && url.pathname.startsWith(new URL('./demo/', self.registration.scope).pathname)) return;
 
+  if (url.pathname.includes('/tutos/')) return;
+
   // La page de l'application : version en cache tout de suite (hors ligne garanti),
   // puis mise à jour en arrière-plan si le réseau répond. La nouvelle version sert au démarrage suivant.
   if (req.mode === 'navigate' || (url.origin === location.origin && /\/(index\.html)?$/.test(url.pathname))) {

@@ -87,8 +87,9 @@ Chaque scénario affiche ✓ (réussi) ou ✗ (échec) avec la raison. Compter e
 | 44 | Sauvegarde par morceaux | fichier .json au contenu identique, plus léger, écrit par morceaux en rendant la main à l'écran ; copie interne d'avant reprise ni lue ni exportée ; restauration inchangée |
 | 45 | Export Excel allégé | mêmes feuilles, mêmes colonnes, mêmes valeurs case par case ; cases vides non écrites et fichier compressé ; export possible sur une base vide |
 | 46 | Version d'entraînement | (dossier `demo/`, à régénérer avant) données fictives chargées toutes seules, mission en cours, aucune donnée ni préférence partagée avec la vraie application sur le même appareil, sauvegardes « DEMO » refusées par la vraie app (et inversement), fichier de la pharmacienne, remise à zéro, hors ligne |
+| 47 | Tutos vidéo de la démo | les vidéos de `demo/tutos/` existent et se lisent dans une fenêtre, menu « Entraînement » → tutos, les trois boutons « ▶ Tuto vidéo » ouvrent la bonne vidéo, vidéos jamais mises en cache, message clair sans connexion, rien de tout cela dans la vraie application |
 
-Les scénarios 01 à 09 tournent dans un navigateur simulé ; 10 à 45 dans un vrai navigateur (Chromium).
+Les scénarios 01 à 09 tournent dans un navigateur simulé ; 10 à 47 dans un vrai navigateur (Chromium).
 Les scénarios 18 à 35 et 37 à 45 vérifient les corrections de l'audit de novembre 2026 ; ceux du passage de relais partagent les outils de `scenarios/_relais.js`.
 
 Le scénario 36 joue une mission entière. Pour le lancer seul : `node lancer-tout.js 36` (une minute environ). Il tient sa propre comptabilité du stock et s'arrête en échec au moindre écart.
@@ -116,5 +117,5 @@ Le résultat est « IDENTIQUE », ou la liste des écrans qui ont changé et la 
 ## Version d'entraînement (dossier demo/)
 
 `demo/index.html`, `demo/sw.js` et `demo/manifest.webmanifest` sont **générés** à partir de l'application : ne pas les modifier à la main.
-Après chaque modification de `index.html` ou `sw.js`, depuis la racine du dépôt : `node outils/generer-demo.js`, puis `node lancer-tout.js 46` dans `tests/`, et publier `demo/` avec l'application.
+Après chaque modification de `index.html` ou `sw.js`, depuis la racine du dépôt : `node outils/generer-demo.js`, puis `node lancer-tout.js 46 47` dans `tests/`, et publier `demo/` avec l'application.
 Si le script s'arrête sur « Repère trouvé 0 fois », une retouche de la démo ne trouve plus sa place dans `index.html` : adapter `outils/generer-demo.js`.

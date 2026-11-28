@@ -3,7 +3,7 @@
 const { demarrer } = require('./commun');
 
 (async () => {
-  const t = await demarrer('consultation', 'Tuto2_consultation_complete.mp4');
+  const t = await demarrer('consultation');
   const { app, attendre, photo, legende, carton, cadre, defiler, toucher, taper } = t;
 
   await carton(`<div class="petit">🎓 Tuto · Chaque jour</div>

@@ -29,6 +29,18 @@ var stockageDemo = {
 .pastille-demo { display: inline-block; background: #fff; color: #96251e; font-weight: 800; font-size: .72rem; letter-spacing: .08em; padding: 2px 9px; border-radius: 999px; margin-bottom: 3px; }
 .bandeau-demo { flex: 0 0 calc(100% + 40px); margin: 0 -20px -14px; padding: 6px 20px; background: #2c1a0e; color: #fdf3e8; font-size: .8rem; font-weight: 700; text-align: center; }
 @media (max-width: 520px) { .lib-entrainement { display: none; } }
+/* Tutos vidéo */
+.btn-tuto { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; padding: 7px 14px; border: 1.5px dashed #c96b2a; border-radius: 999px; background: #fff7ef; color: #96251e; font: 700 .8rem var(--font); cursor: pointer; }
+.form-title .btn-tuto { margin: 0 0 0 auto; }
+#tutoFenetre { position: fixed; inset: 0; z-index: 10000; background: rgba(20,12,6,.82); display: none; align-items: center; justify-content: center; padding: 14px; }
+.tuto-boite { background: #fff; border-radius: 14px; width: 100%; max-width: 560px; max-height: 96vh; overflow: auto; padding: 14px; box-sizing: border-box; }
+.tuto-entete { display: flex; align-items: center; gap: 10px; font-weight: 800; color: #96251e; margin-bottom: 10px; }
+.tuto-entete span { flex: 1; }
+.tuto-fermer { border: none; background: #96251e; color: #fff; border-radius: 8px; padding: 8px 12px; font: 700 .85rem var(--font); cursor: pointer; }
+.tuto-texte { font-size: .9rem; line-height: 1.5; color: #4a3424; margin: 4px 0 12px; }
+.tuto-choix { display: flex; justify-content: space-between; gap: 10px; width: 100%; text-align: left; margin-top: 8px; padding: 12px 14px; border: 1.5px solid #e6c9ad; border-radius: 10px; background: #fff7ef; color: #4a3424; font: 700 .9rem var(--font); cursor: pointer; }
+.tuto-choix span { font-weight: 600; color: #96251e; white-space: nowrap; }
+.tuto-video { display: block; width: 100%; max-height: 76vh; background: #000; border-radius: 8px; }
 
 /* ── GOOGLE FONTS ───────────────────────────────────────────────── */
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
@@ -1673,6 +1685,7 @@ button[onclick^="supprimerItem"], .btn-sortir-lot, #missionBadge button {
     🔁 Reprendre les données d'une sauvegarde
   </button>
   <input type="file" id="repriseJSONFile" accept=".json" style="display:none" onchange="reprendreSauvegarde(this)">
+  <button class="btn-tuto" onclick="ouvrirTuto('lundi')">▶ Tuto vidéo : le lundi matin (1 min)</button>
   <button class="btn btn-secondary" id="btnAnnulerReprise" style="display:none;width:100%;margin-top:8px" onclick="annulerDerniereReprise()">↩ Annuler la dernière reprise</button>
   <div style="margin-top:8px;font-size:.72rem;color:var(--brun-clair);padding:8px 12px;background:var(--sable-fonce);border-radius:7px;line-height:1.5">
     💡 <strong>Passage de relais</strong> (tablette ⇄ pharmacienne) : « Reprendre les données » <strong>remplace</strong> les données de cet appareil par celles de la sauvegarde, corrections et annulations comprises. Les saisies faites ici et absentes de la sauvegarde sont conservées. En cas d'erreur de fichier, « Annuler la dernière reprise » remet les données d'avant.<br>
@@ -1712,6 +1725,7 @@ button[onclick^="supprimerItem"], .btn-sortir-lot, #missionBadge button {
   <div class="form-title">
     <div class="form-title-icon" style="background:var(--bleu-clair)">📋</div>
     <span id="consultTitre">Enregistrer une consultation</span>
+    <button class="btn-tuto" onclick="ouvrirTuto('consultation')">▶ Tuto vidéo</button>
   </div>
   <div id="derniereConsigneBar" style="display:none;margin-bottom:12px;padding:10px 14px;background:#fff8e1;border:1.5px solid #ffcc80;border-radius:10px;font-size:.84rem;color:var(--brun)">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
@@ -2413,6 +2427,7 @@ button[onclick^="supprimerItem"], .btn-sortir-lot, #missionBadge button {
     <div class="form-section-header" style="background:var(--vert);color:#fff">🛡️ Protection des données</div>
     <div class="form-section-body" style="padding:14px 16px">
       <div id="etatProtection" style="font-size:.88rem;line-height:1.7"></div>
+      <button class="btn-tuto" onclick="ouvrirTuto('vendredi')">▶ Tuto vidéo : le vendredi soir (1 min)</button>
     </div>
   </div>
 
@@ -9383,13 +9398,71 @@ async function fichierPharmacieDemo() {
     { titre: '📥 Fichier de la pharmacienne reçu', ok: 'Compris', annuler: false });
 }
 
+// ── Tutos vidéo (fichiers demo/tutos/*.mp4, produits par outils/tutos/) ──
+// Ils ne sont pas gardés pour le hors ligne : on s'entraîne avant le départ, avec une connexion.
+const TUTOS_DEMO = [
+  { id: 'consultation', titre: 'Une consultation complète', duree: '2 min' },
+  { id: 'vendredi', titre: 'Le vendredi soir : envoyer la sauvegarde', duree: '1 min' },
+  { id: 'lundi', titre: 'Le lundi matin : reprendre le fichier de la pharmacienne', duree: '1 min' },
+];
+
+function fenetreTuto() {
+  let f = document.getElementById('tutoFenetre');
+  if (!f) {
+    f = document.createElement('div');
+    f.id = 'tutoFenetre';
+    f.innerHTML = '<div class="tuto-boite"><div class="tuto-entete"><span id="tutoTitre"></span>' +
+      '<button class="tuto-fermer" onclick="fermerTuto()">✕ Fermer</button></div><div id="tutoCorps"></div></div>';
+    f.addEventListener('click', e => { if (e.target === f) fermerTuto(); });
+    document.body.appendChild(f);
+  }
+  f.style.display = 'flex';
+  return f;
+}
+
+function fermerTuto() {
+  const f = document.getElementById('tutoFenetre');
+  if (!f) return;
+  const v = f.querySelector('video'); if (v) v.pause();
+  f.style.display = 'none';
+  document.getElementById('tutoCorps').innerHTML = '';
+}
+
+function listeTutos() {
+  fenetreTuto();
+  document.getElementById('tutoTitre').textContent = '🎬 Tutos vidéo';
+  document.getElementById('tutoCorps').innerHTML =
+    '<p class="tuto-texte">De courtes vidéos, sans son, qui montrent les gestes de chaque semaine sur cette version d\'entraînement.</p>' +
+    TUTOS_DEMO.map(t => `<button class="tuto-choix" onclick="ouvrirTuto('${t.id}')">▶ ${esc(t.titre)} <span>${t.duree}</span></button>`).join('');
+}
+
+function ouvrirTuto(id) {
+  const t = TUTOS_DEMO.find(x => x.id === id);
+  if (!t) return;
+  fenetreTuto();
+  document.getElementById('tutoTitre').textContent = '🎬 ' + t.titre;
+  const corps = document.getElementById('tutoCorps');
+  const retour = '<button class="tuto-choix" onclick="listeTutos()">← Tous les tutos</button>';
+  if (navigator.onLine === false) {
+    corps.innerHTML = '<p class="tuto-texte">📶 Pas de connexion : les tutos vidéo ne sont disponibles qu\'avec internet.</p>' + retour;
+    return;
+  }
+  corps.innerHTML = `<video class="tuto-video" controls autoplay playsinline preload="metadata" src="tutos/${id}.mp4"></video>` + retour;
+  corps.querySelector('video').addEventListener('error', () => {
+    corps.innerHTML = '<p class="tuto-texte">📶 La vidéo ne se charge pas. Vérifiez la connexion internet, ' +
+      `ou <a href="tutos/${id}.mp4" target="_blank" rel="noopener">ouvrez-la à part</a>.</p>` + retour;
+  });
+}
+
 async function menuEntrainement() {
   const r = await demanderChamps('🎓 Version d\'entraînement', [{ label: 'Que voulez-vous faire ?', valeur: 'pharmacie', options: [
     ['pharmacie', 'Fichier de la pharmacienne (lundi)'],
+    ['tutos', 'Voir les tutos vidéo'],
     ['zero', 'Remettre à zéro']] }],
     { ok: 'Continuer', annuler: 'Retour', message: 'Toutes les fonctions de l\'application sont disponibles, avec des patients et un stock fictifs. Rien de ce que vous faites ici ne touche la vraie application ni la tablette du dispensaire.' });
   if (r === null) return;
   if (r[0] === 'pharmacie') return fichierPharmacieDemo();
+  if (r[0] === 'tutos') return listeTutos();
   if (!(await confirmer('Toutes vos saisies d\'entraînement seront effacées et les données fictives de départ remises en place.',
     { titre: 'Remettre l\'entraînement à zéro ?', ok: 'Remettre à zéro', danger: true }))) return;
   stockageDemo.removeItem('demo_installee');

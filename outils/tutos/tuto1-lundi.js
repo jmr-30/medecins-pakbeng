@@ -4,7 +4,7 @@ const fs = require('fs'), path = require('path');
 const { demarrer, E, OX, OY, Z } = require('./commun');
 
 (async () => {
-  const t = await demarrer('lundi', 'Tuto1_lundi_reprendre_fichier_pharmacienne.mp4');
+  const t = await demarrer('lundi');
   const { pg, app, cadreApp, attendre, photo, legende, carton, cadre, defiler, toucher } = t;
 
   // Préparation (non filmée) : le fichier « de la pharmacienne » est fabriqué par la démo elle-même

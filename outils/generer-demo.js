@@ -8,7 +8,9 @@
 //    toutes seules, avec des dates recalées : la Mission 9 est toujours en cours, la dernière journée est « hier » ;
 //  – le bandeau est orange et porte un bouton « 🎓 Entraînement » (fichier de la pharmacienne, remise à zéro) ;
 //  – ses sauvegardes s'appellent « Pakbeng_DEMO_… » et sont marquées « demo » : la vraie application les refuse,
-//    et la démo refuse les vraies sauvegardes.
+//    et la démo refuse les vraies sauvegardes ;
+//  – elle donne accès aux tutos vidéo (demo/tutos/*.mp4, produits par outils/tutos/) : menu « Entraînement »
+//    et boutons « ▶ Tuto vidéo » aux trois endroits concernés. Les vidéos ne sont pas gardées pour le hors ligne.
 //
 // À relancer après CHAQUE modification de index.html, puis publier demo/ avec l'application.
 // Si une des retouches ne trouve plus son repère dans index.html, le script s'arrête avec un message : il faut alors
@@ -48,7 +50,19 @@ remplacer('<style>', '<style>\n/* ── ENTRAÎNEMENT : bandeau orange pour ne 
   '.header { flex-wrap: wrap; row-gap: 8px; }\n' +
   '.pastille-demo { display: inline-block; background: #fff; color: #96251e; font-weight: 800; font-size: .72rem; letter-spacing: .08em; padding: 2px 9px; border-radius: 999px; margin-bottom: 3px; }\n' +
   '.bandeau-demo { flex: 0 0 calc(100% + 40px); margin: 0 -20px -14px; padding: 6px 20px; background: #2c1a0e; color: #fdf3e8; font-size: .8rem; font-weight: 700; text-align: center; }\n' +
-  '@media (max-width: 520px) { .lib-entrainement { display: none; } }\n');
+  '@media (max-width: 520px) { .lib-entrainement { display: none; } }\n' +
+  '/* Tutos vidéo */\n' +
+  '.btn-tuto { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; padding: 7px 14px; border: 1.5px dashed #c96b2a; border-radius: 999px; background: #fff7ef; color: #96251e; font: 700 .8rem var(--font); cursor: pointer; }\n' +
+  '.form-title .btn-tuto { margin: 0 0 0 auto; }\n' +
+  '#tutoFenetre { position: fixed; inset: 0; z-index: 10000; background: rgba(20,12,6,.82); display: none; align-items: center; justify-content: center; padding: 14px; }\n' +
+  '.tuto-boite { background: #fff; border-radius: 14px; width: 100%; max-width: 560px; max-height: 96vh; overflow: auto; padding: 14px; box-sizing: border-box; }\n' +
+  '.tuto-entete { display: flex; align-items: center; gap: 10px; font-weight: 800; color: #96251e; margin-bottom: 10px; }\n' +
+  '.tuto-entete span { flex: 1; }\n' +
+  '.tuto-fermer { border: none; background: #96251e; color: #fff; border-radius: 8px; padding: 8px 12px; font: 700 .85rem var(--font); cursor: pointer; }\n' +
+  '.tuto-texte { font-size: .9rem; line-height: 1.5; color: #4a3424; margin: 4px 0 12px; }\n' +
+  '.tuto-choix { display: flex; justify-content: space-between; gap: 10px; width: 100%; text-align: left; margin-top: 8px; padding: 12px 14px; border: 1.5px solid #e6c9ad; border-radius: 10px; background: #fff7ef; color: #4a3424; font: 700 .9rem var(--font); cursor: pointer; }\n' +
+  '.tuto-choix span { font-weight: 600; color: #96251e; white-space: nowrap; }\n' +
+  '.tuto-video { display: block; width: 100%; max-height: 76vh; background: #000; border-radius: 8px; }\n');
 remplacer('<div class="header-titles" style="flex:1;min-width:0">',
   '<div class="header-titles" style="flex:1;min-width:0">\n    <span class="pastille-demo">DÉMO</span>');
 remplacer('  </div>\n</div>\n\n<div class="app">',
@@ -63,6 +77,16 @@ remplacer("  if (data.demo) return ['c\\'est une sauvegarde de la version d\\'EN
   "  if (!data.demo) return ['c\\'est une sauvegarde de la VRAIE application : elle ne s\\'ouvre pas dans la version d\\'entraînement'];");
 remplacer("    if (data.demo) {\n      toast('❌ Sauvegarde de la version d\\'ENTRAÎNEMENT (données fictives) : elle ne s\\'ouvre pas dans la vraie application', 'error');",
   "    if (data.appName === 'MedecinsPakbeng' && !data.demo) {\n      toast('❌ Sauvegarde de la VRAIE application : elle ne s\\'ouvre pas dans la version d\\'entraînement', 'error');");
+
+// 3 bis. Tutos vidéo : un bouton aux trois endroits concernés (la vidéo s'ouvre dans une fenêtre de la démo)
+remplacer('<input type="file" id="repriseJSONFile" accept=".json" style="display:none" onchange="reprendreSauvegarde(this)">',
+  '<input type="file" id="repriseJSONFile" accept=".json" style="display:none" onchange="reprendreSauvegarde(this)">\n' +
+  '  <button class="btn-tuto" onclick="ouvrirTuto(\'lundi\')">▶ Tuto vidéo : le lundi matin (1 min)</button>');
+remplacer('<span id="consultTitre">Enregistrer une consultation</span>',
+  '<span id="consultTitre">Enregistrer une consultation</span>\n    <button class="btn-tuto" onclick="ouvrirTuto(\'consultation\')">▶ Tuto vidéo</button>');
+remplacer('<div id="etatProtection" style="font-size:.88rem;line-height:1.7"></div>',
+  '<div id="etatProtection" style="font-size:.88rem;line-height:1.7"></div>\n' +
+  '      <button class="btn-tuto" onclick="ouvrirTuto(\'vendredi\')">▶ Tuto vidéo : le vendredi soir (1 min)</button>');
 
 // 4. Démarrage : données fictives chargées toutes seules, et menu « Entraînement »
 remplacer('init().catch(afficherErreurBase);', fs.readFileSync(path.join(__dirname, 'demo-demarrage.js'), 'utf8') + '\ndemarrerDemo().catch(afficherErreurBase);');
@@ -81,8 +105,10 @@ const swAvant = sw;
 sw = sw.replace("const CACHE = 'medecins-pakbeng-v1';", "const CACHE = 'medecins-pakbeng-demo-v1';")
   .replace("'./lib/xlsx.full.min.js'", "'../lib/xlsx.full.min.js', './demo_data.json'")
   .replace("const MES_CACHES = 'medecins-pakbeng-v';", "const MES_CACHES = 'medecins-pakbeng-demo-v';")
-  .replace(/^\/\/ Service worker — Les Médecins de Pakbeng$/m, '// Service worker — Les Médecins de Pakbeng, version d\'ENTRAÎNEMENT (fichier généré par outils/generer-demo.js)');
-for (const repere of ['medecins-pakbeng-demo-v1', '../lib/xlsx', "MES_CACHES = 'medecins-pakbeng-demo-v'", 'ENTRAÎNEMENT'])
+  .replace(/^\/\/ Service worker — Les Médecins de Pakbeng$/m, '// Service worker — Les Médecins de Pakbeng, version d\'ENTRAÎNEMENT (fichier généré par outils/generer-demo.js)')
+  // Tutos vidéo : toujours lus par le réseau (lecture par morceaux, et rien de lourd dans le cache)
+  .replace("  // La page de l'application : version en cache tout de suite", "  if (url.pathname.includes('/tutos/')) return;\n\n  // La page de l'application : version en cache tout de suite");
+for (const repere of ['medecins-pakbeng-demo-v1', '../lib/xlsx', "MES_CACHES = 'medecins-pakbeng-demo-v'", 'ENTRAÎNEMENT', "includes('/tutos/')"])
   if (!sw.includes(repere) || sw === swAvant) { console.error('✗ sw.js : repère absent après retouche : ' + repere); process.exit(1); }
 fs.writeFileSync(path.join(DEMO, 'sw.js'), sw);
 

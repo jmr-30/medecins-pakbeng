@@ -76,13 +76,71 @@ async function fichierPharmacieDemo() {
     { titre: '📥 Fichier de la pharmacienne reçu', ok: 'Compris', annuler: false });
 }
 
+// ── Tutos vidéo (fichiers demo/tutos/*.mp4, produits par outils/tutos/) ──
+// Ils ne sont pas gardés pour le hors ligne : on s'entraîne avant le départ, avec une connexion.
+const TUTOS_DEMO = [
+  { id: 'consultation', titre: 'Une consultation complète', duree: '2 min' },
+  { id: 'vendredi', titre: 'Le vendredi soir : envoyer la sauvegarde', duree: '1 min' },
+  { id: 'lundi', titre: 'Le lundi matin : reprendre le fichier de la pharmacienne', duree: '1 min' },
+];
+
+function fenetreTuto() {
+  let f = document.getElementById('tutoFenetre');
+  if (!f) {
+    f = document.createElement('div');
+    f.id = 'tutoFenetre';
+    f.innerHTML = '<div class="tuto-boite"><div class="tuto-entete"><span id="tutoTitre"></span>' +
+      '<button class="tuto-fermer" onclick="fermerTuto()">✕ Fermer</button></div><div id="tutoCorps"></div></div>';
+    f.addEventListener('click', e => { if (e.target === f) fermerTuto(); });
+    document.body.appendChild(f);
+  }
+  f.style.display = 'flex';
+  return f;
+}
+
+function fermerTuto() {
+  const f = document.getElementById('tutoFenetre');
+  if (!f) return;
+  const v = f.querySelector('video'); if (v) v.pause();
+  f.style.display = 'none';
+  document.getElementById('tutoCorps').innerHTML = '';
+}
+
+function listeTutos() {
+  fenetreTuto();
+  document.getElementById('tutoTitre').textContent = '🎬 Tutos vidéo';
+  document.getElementById('tutoCorps').innerHTML =
+    '<p class="tuto-texte">De courtes vidéos, sans son, qui montrent les gestes de chaque semaine sur cette version d\'entraînement.</p>' +
+    TUTOS_DEMO.map(t => `<button class="tuto-choix" onclick="ouvrirTuto('${t.id}')">▶ ${esc(t.titre)} <span>${t.duree}</span></button>`).join('');
+}
+
+function ouvrirTuto(id) {
+  const t = TUTOS_DEMO.find(x => x.id === id);
+  if (!t) return;
+  fenetreTuto();
+  document.getElementById('tutoTitre').textContent = '🎬 ' + t.titre;
+  const corps = document.getElementById('tutoCorps');
+  const retour = '<button class="tuto-choix" onclick="listeTutos()">← Tous les tutos</button>';
+  if (navigator.onLine === false) {
+    corps.innerHTML = '<p class="tuto-texte">📶 Pas de connexion : les tutos vidéo ne sont disponibles qu\'avec internet.</p>' + retour;
+    return;
+  }
+  corps.innerHTML = `<video class="tuto-video" controls autoplay playsinline preload="metadata" src="tutos/${id}.mp4"></video>` + retour;
+  corps.querySelector('video').addEventListener('error', () => {
+    corps.innerHTML = '<p class="tuto-texte">📶 La vidéo ne se charge pas. Vérifiez la connexion internet, ' +
+      `ou <a href="tutos/${id}.mp4" target="_blank" rel="noopener">ouvrez-la à part</a>.</p>` + retour;
+  });
+}
+
 async function menuEntrainement() {
   const r = await demanderChamps('🎓 Version d\'entraînement', [{ label: 'Que voulez-vous faire ?', valeur: 'pharmacie', options: [
     ['pharmacie', 'Fichier de la pharmacienne (lundi)'],
+    ['tutos', 'Voir les tutos vidéo'],
     ['zero', 'Remettre à zéro']] }],
     { ok: 'Continuer', annuler: 'Retour', message: 'Toutes les fonctions de l\'application sont disponibles, avec des patients et un stock fictifs. Rien de ce que vous faites ici ne touche la vraie application ni la tablette du dispensaire.' });
   if (r === null) return;
   if (r[0] === 'pharmacie') return fichierPharmacieDemo();
+  if (r[0] === 'tutos') return listeTutos();
   if (!(await confirmer('Toutes vos saisies d\'entraînement seront effacées et les données fictives de départ remises en place.',
     { titre: 'Remettre l\'entraînement à zéro ?', ok: 'Remettre à zéro', danger: true }))) return;
   stockageDemo.removeItem('demo_installee');

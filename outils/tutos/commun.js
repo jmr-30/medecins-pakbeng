@@ -2,13 +2,15 @@
 // tournage (images envoyées par Chromium) et montage (ffmpeg). Voir LISEZMOI.md.
 const path = require('path'), http = require('http'), fs = require('fs'), { execFileSync } = require('child_process');
 const DEPOT = process.env.DEPOT || path.resolve(__dirname, '..', '..');
-const TMP = path.join(__dirname, 'tmp'), VIDEOS = path.join(__dirname, 'videos');
+// Les vidéos vont dans demo/tutos/ : la version d'entraînement les propose (menu « Entraînement » et boutons « ▶ Tuto vidéo »)
+const TMP = path.join(__dirname, 'tmp'), VIDEOS = path.join(DEPOT, 'demo', 'tutos');
 const { chromium } = require(DEPOT + '/tests/node_modules/playwright');
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.json': 'application/json' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.json': 'application/json', '.mp4': 'video/mp4' };
 const E = 0.85, OX = 20, OY = 16, Z = 1.5;   // l'app (800 px) réduite à 85 % dans un cadre 720 × 1280 agrandi 1,5 fois → vidéo 1080 × 1920
 
-// nomTuto : nom court (dossiers et captures d'essai) ; fichierVideo : nom du MP4 produit dans videos/
-async function demarrer(nomTuto, fichierVideo) {
+// nomTuto : nom court, qui est aussi celui de la vidéo (demo/tutos/<nomTuto>.mp4, liste TUTOS_DEMO de outils/demo-demarrage.js)
+async function demarrer(nomTuto) {
+  const fichierVideo = nomTuto + '.mp4';
   const ESSAI = !!process.env.ESSAI;
   const SORTIE = path.join(TMP, 'images-' + nomTuto);
   fs.mkdirSync(TMP, { recursive: true });
