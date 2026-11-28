@@ -5146,6 +5146,7 @@ function controlerSauvegarde(data) {
   const pbs = [];
   if (!data || typeof data !== 'object' || Array.isArray(data)) return ['le fichier ne contient pas une sauvegarde'];
   if (data.appName !== 'MedecinsPakbeng' || !data.version) return ['ce fichier ne vient pas de l\'application'];
+  if (data.demo) return ['c\'est une sauvegarde de la version d\'ENTRAÎNEMENT (données fictives) : elle ne s\'ouvre pas dans la vraie application'];
   if (typeof data.exportedAt !== 'string' || isNaN(new Date(data.exportedAt))) pbs.push('la date de la sauvegarde est absente');
   const objet = r => r && typeof r === 'object' && !Array.isArray(r);
   for (const [store, type] of STORES_DONNEES) {
@@ -8383,6 +8384,10 @@ async function importerJSON(input) {
     const data = JSON.parse(text);
 
     // Vérification basique du format
+    if (data.demo) {
+      toast('❌ Sauvegarde de la version d\'ENTRAÎNEMENT (données fictives) : elle ne s\'ouvre pas dans la vraie application', 'error');
+      return;
+    }
     if (data.appName !== 'MedecinsPakbeng' || !data.version) {
       toast('❌ Fichier JSON invalide ou incompatible', 'error');
       return;

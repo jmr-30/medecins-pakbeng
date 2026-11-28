@@ -2,6 +2,8 @@
 // Rôle : faire fonctionner l'application sans connexion, et récupérer les nouvelles versions quand le réseau revient.
 // Les données (consultations, stock…) ne passent jamais par ici : elles restent dans la base locale de la tablette.
 const CACHE = 'medecins-pakbeng-v1';
+// Même adresse que la version d'entraînement (dossier demo/) : chacune ne gère que ses propres caches et pages
+const MES_CACHES = 'medecins-pakbeng-v';
 const COEUR = ['./', './index.html', './manifest.webmanifest', './lib/xlsx.full.min.js', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png'];
 const EXTERNES = [];   // tout est livré avec l'application (y compris la bibliothèque Excel dans lib/)
 
@@ -17,7 +19,7 @@ self.addEventListener('install', e => {
 
 self.addEventListener('activate', e => {
   e.waitUntil((async () => {
-    for (const k of await caches.keys()) if (k !== CACHE) await caches.delete(k);
+    for (const k of await caches.keys()) if (k !== CACHE && k.startsWith(MES_CACHES)) await caches.delete(k);
     await self.clients.claim();
   })());
 });
@@ -30,6 +32,8 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
+  // Version d'entraînement (dossier demo/) : elle a son propre service worker, celui-ci ne s'en mêle pas
+  if (url.origin === location.origin && url.pathname.startsWith(new URL('./demo/', self.registration.scope).pathname)) return;
 
   // La page de l'application : version en cache tout de suite (hors ligne garanti),
   // puis mise à jour en arrière-plan si le réseau répond. La nouvelle version sert au démarrage suivant.

@@ -86,6 +86,7 @@ Chaque scénario affiche ✓ (réussi) ou ✗ (échec) avec la raison. Compter e
 | 43 | Mémoire des données | aucune relecture complète de la base pendant la prescription, en changeant d'écran, ni après une écriture simple ; après chaque sorte d'écriture (ajout, modification, suppression, groupée, directe, annulée) le stock servi est identique à un recalcul complet |
 | 44 | Sauvegarde par morceaux | fichier .json au contenu identique, plus léger, écrit par morceaux en rendant la main à l'écran ; copie interne d'avant reprise ni lue ni exportée ; restauration inchangée |
 | 45 | Export Excel allégé | mêmes feuilles, mêmes colonnes, mêmes valeurs case par case ; cases vides non écrites et fichier compressé ; export possible sur une base vide |
+| 46 | Version d'entraînement | (dossier `demo/`, à régénérer avant) données fictives chargées toutes seules, mission en cours, aucune donnée ni préférence partagée avec la vraie application sur le même appareil, sauvegardes « DEMO » refusées par la vraie app (et inversement), fichier de la pharmacienne, remise à zéro, hors ligne |
 
 Les scénarios 01 à 09 tournent dans un navigateur simulé ; 10 à 45 dans un vrai navigateur (Chromium).
 Les scénarios 18 à 35 et 37 à 45 vérifient les corrections de l'audit de novembre 2026 ; ceux du passage de relais partagent les outils de `scenarios/_relais.js`.
@@ -111,3 +112,9 @@ Le résultat est « IDENTIQUE », ou la liste des écrans qui ont changé et la 
 2. Si la modification de l'application **ne devait pas** changer ce comportement : c'est une régression à corriger.
 3. Si le changement **est voulu** (un libellé renommé, un calcul modifié volontairement) : mettre à jour la phrase
    attendue dans `lancer-tout.js` (tableau `ATTENDUS` en tête de fichier), puis relancer.
+
+## Version d'entraînement (dossier demo/)
+
+`demo/index.html`, `demo/sw.js` et `demo/manifest.webmanifest` sont **générés** à partir de l'application : ne pas les modifier à la main.
+Après chaque modification de `index.html` ou `sw.js`, depuis la racine du dépôt : `node outils/generer-demo.js`, puis `node lancer-tout.js 46` dans `tests/`, et publier `demo/` avec l'application.
+Si le script s'arrête sur « Repère trouvé 0 fois », une retouche de la démo ne trouve plus sa place dans `index.html` : adapter `outils/generer-demo.js`.
