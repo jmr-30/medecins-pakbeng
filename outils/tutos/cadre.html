@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<style>
+  html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#2b1d14}
+  #tout{position:absolute;left:0;top:0;width:720px;height:1280px;transform:scale(1.5);transform-origin:0 0;font-family:Inter,"DejaVu Sans",sans-serif}
+  #ecran{position:absolute;left:20px;top:16px;width:800px;height:1280px;transform:scale(.85);transform-origin:0 0;
+    border:0;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.45);background:#efe9df}
+  #bande{position:absolute;left:0;right:0;bottom:0;height:176px;display:flex;align-items:center;justify-content:center;padding:0 28px;box-sizing:border-box}
+  #texte{color:#fff;font-size:25px;line-height:1.35;text-align:center;font-weight:600;transition:opacity .25s}
+  #texte b{color:#ffd27a}
+  #texte .attention{color:#ff9d8a}
+  #doigt{position:absolute;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(255,200,60,.55);
+    border:3px solid rgba(255,255,255,.95);box-shadow:0 0 0 6px rgba(255,200,60,.25);opacity:0;transform:scale(.4);pointer-events:none;transition:opacity .2s,transform .25s}
+  #doigt.on{opacity:1;transform:scale(1)}
+  #doigt.appui{transform:scale(.75)}
+  .cadre{position:absolute;box-sizing:border-box;border:3px solid #ffcc3c;border-radius:10px;box-shadow:0 0 0 4px rgba(255,204,60,.3);pointer-events:none;opacity:0;transition:opacity .3s}
+  .cadre.rouge{border-color:#ff5a3c;box-shadow:0 0 0 4px rgba(255,90,60,.3)}
+  .cadre.on{opacity:1}
+  .cadre span{position:absolute;right:-14px;top:-18px;background:#ff5a3c;color:#fff;font-weight:800;font-size:22px;border-radius:16px;padding:0 9px}
+  #carton{position:absolute;inset:0;background:linear-gradient(160deg,#c8642a,#8f2a1e);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:60px;box-sizing:border-box;opacity:0;transition:opacity .4s;pointer-events:none}
+  #carton.on{opacity:1}
+  #carton .petit{font-size:26px;letter-spacing:.08em;text-transform:uppercase;opacity:.85;font-weight:700}
+  #carton .grand{font-size:52px;font-weight:800;line-height:1.15;margin:22px 0}
+  #carton .sous{font-size:27px;line-height:1.45;opacity:.95}
+  #carton .liste{font-size:28px;line-height:1.5;text-align:left;margin-top:26px}
+  #carton .fichier{font-family:"DejaVu Sans Mono",monospace;background:rgba(0,0,0,.28);padding:8px 14px;border-radius:8px;font-size:25px;display:inline-block;margin:14px 0}
+</style></head>
+<body><div id="tout">
+<iframe id="ecran"></iframe>
+<div id="bande"><div id="texte"></div></div>
+<div id="doigt"></div>
+<div id="cadre1" class="cadre"></div>
+<div id="cadre2" class="cadre rouge"><span>✗</span></div>
+<div id="cadre3" class="cadre rouge"></div>
+<div id="carton"></div>
+</div>
+<script>
+  const E = 0.85, OX = 20, OY = 16, Z = 1.5;   // Z : zoom du cadre (vidéo 1080 × 1920)   // échelle et position de l'écran de l'app dans le cadre
+  function legende(html) {
+    const t = document.getElementById('texte');
+    t.style.opacity = 0;
+    setTimeout(() => { t.innerHTML = html; t.style.opacity = 1; }, 250);
+  }
+  // r : rectangle dans l'app (pixels de l'app) → position dans le cadre
+  const versCadre = r => ({ x: OX + r.x * E, y: OY + r.y * E, w: r.width * E, h: r.height * E });
+  function doigt(x, y, etat) {
+    const d = document.getElementById('doigt');
+    if (x != null) { d.style.left = x / Z + 'px'; d.style.top = y / Z + 'px'; }
+    d.className = etat || '';
+  }
+  function cadre(id, r, on) {
+    const c = document.getElementById(id);
+    if (r) { const p = { x: r.x / Z, y: r.y / Z, w: r.width / Z, h: r.height / Z }; Object.assign(c.style, { left: p.x - 8 + 'px', top: p.y - 5 + 'px', width: p.w + 16 + 'px', height: p.h + 10 + 'px' }); }
+    c.classList.toggle('on', !!on);
+  }
+  function carton(html) {
+    const c = document.getElementById('carton');
+    if (html) { c.innerHTML = html; c.classList.add('on'); } else c.classList.remove('on');
+  }
+</script>
+</body></html>
