@@ -88,6 +88,7 @@ Chaque scénario affiche ✓ (réussi) ou ✗ (échec) avec la raison. Compter e
 | 45 | Export Excel allégé | mêmes feuilles, mêmes colonnes, mêmes valeurs case par case ; cases vides non écrites et fichier compressé ; export possible sur une base vide |
 | 46 | Version d'entraînement | (dossier `demo/`, à régénérer avant) données fictives chargées toutes seules, mission en cours, aucune donnée ni préférence partagée avec la vraie application sur le même appareil, sauvegardes « DEMO » refusées par la vraie app (et inversement), fichier de la pharmacienne, remise à zéro, hors ligne |
 | 47 | Tutos vidéo de la démo | les vidéos de `demo/tutos/` existent et se lisent dans une fenêtre, menu « Entraînement » → tutos, les trois boutons « ▶ Tuto vidéo » ouvrent la bonne vidéo, vidéos jamais mises en cache, message clair sans connexion, rien de tout cela dans la vraie application |
+| 48 | Villages 2026 | nouvelle liste de 20 villages ; appareil déjà installé : liste remplacée une seule fois, anciens noms renommés dans les consultations (Chomphou → Chomephou…), villages ajoutés à la main et anciens villages encore cités gardés ; ancienne sauvegarde convertie à la reprise et à la restauration |
 
 Les scénarios 01 à 09 tournent dans un navigateur simulé ; 10 à 47 dans un vrai navigateur (Chromium).
 Les scénarios 18 à 35 et 37 à 45 vérifient les corrections de l'audit de novembre 2026 ; ceux du passage de relais partagent les outils de `scenarios/_relais.js`.

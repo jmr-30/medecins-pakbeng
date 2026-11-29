@@ -25,7 +25,7 @@
       "tranche": "16-60 ans",
       "genre": "Masculin",
       "notes": "",
-      "habitation": "Chomphou",
+      "habitation": "Chomephou",
       "examen": "Céphalées matinales. Auscultation normale. Pas de signe de gravité.",
       "constantes": {
         "poids": 71,
@@ -85,7 +85,7 @@
       "tranche": "16-60 ans",
       "genre": "Féminin",
       "notes": "",
-      "habitation": "Chomphou",
+      "habitation": "Chomephou",
       "examen": "Épigastralgies post-prandiales depuis 2 mois. Abdomen souple.",
       "constantes": {
         "poids": 54,
@@ -129,7 +129,7 @@
     },
     {
       "date": "2026-06-17",
-      "lieu": "Chaeng",
+      "lieu": "Done Chaeng",
       "medecin1": "Dr. Martin",
       "medecin2": "",
       "nom": "VONG",
@@ -138,7 +138,7 @@
       "tranche": "+60 ans",
       "genre": "Féminin",
       "notes": "",
-      "habitation": "Chaeng",
+      "habitation": "Done Chaeng",
       "examen": "Polyurie. Pieds : pas de plaie.",
       "constantes": {
         "poids": 66,
@@ -195,7 +195,7 @@
     },
     {
       "date": "2026-06-17",
-      "lieu": "Chaeng",
+      "lieu": "Done Chaeng",
       "medecin1": "Dr. Martin",
       "medecin2": "",
       "nom": "KEO",
@@ -204,7 +204,7 @@
       "tranche": "16-60 ans",
       "genre": "Masculin",
       "notes": "",
-      "habitation": "Chaeng",
+      "habitation": "Done Chaeng",
       "examen": "",
       "constantes": {
         "poids": 78,
@@ -278,7 +278,7 @@
     },
     {
       "date": "2026-06-17",
-      "lieu": "Chaeng",
+      "lieu": "Done Chaeng",
       "medecin1": "Dr. Martin",
       "medecin2": "",
       "nom": "SAYSANA",
@@ -287,7 +287,7 @@
       "tranche": "+60 ans",
       "genre": "Féminin",
       "notes": "",
-      "habitation": "Chaeng",
+      "habitation": "Done Chaeng",
       "examen": "Lombalgie mécanique, pas de déficit.",
       "constantes": {
         "tas": 132,
@@ -354,7 +354,7 @@
     },
     {
       "date": "2026-06-19",
-      "lieu": "Chomlaeng-Yai",
+      "lieu": "Houay Ka",
       "medecin1": "Dr. Lefèvre",
       "medecin2": "",
       "nom": "SENG",
@@ -363,7 +363,7 @@
       "tranche": "0-5 ans",
       "genre": "Féminin",
       "notes": "Conseils d'hydratation donnés à la mère.",
-      "habitation": "Chomlaeng-Yai",
+      "habitation": "Houay Ka",
       "examen": "Diarrhée aqueuse depuis 2 jours, enfant tonique, pli cutané absent.",
       "constantes": {
         "poids": 11,
@@ -408,7 +408,7 @@
     },
     {
       "date": "2026-06-19",
-      "lieu": "Chomlaeng-Noy",
+      "lieu": "Kiewkhouy",
       "medecin1": "Dr. Lefèvre",
       "medecin2": "",
       "nom": "MALY",
@@ -417,7 +417,7 @@
       "tranche": "6-15 ans",
       "genre": "Féminin",
       "notes": "",
-      "habitation": "Chomlaeng-Noy",
+      "habitation": "Kiewkhouy",
       "examen": "Lésions de grattage interdigitales, prurit nocturne. Fratrie atteinte.",
       "constantes": {
         "poids": 26
@@ -468,7 +468,7 @@
       "tranche": "16-60 ans",
       "genre": "Masculin",
       "notes": "",
-      "habitation": "Chomphou",
+      "habitation": "Chomephou",
       "examen": "Pas de crise depuis 4 mois. Bonne observance.",
       "constantes": {
         "poids": 60
@@ -524,7 +524,7 @@
       "tranche": "+60 ans",
       "genre": "Masculin",
       "notes": "Arrêt du tabac conseillé.",
-      "habitation": "Chomphou",
+      "habitation": "Chomephou",
       "examen": "Sibilants diffus. Dyspnée d'effort.",
       "constantes": {
         "pouls": 92,
@@ -574,7 +574,7 @@
       "tranche": "16-60 ans",
       "genre": "Féminin",
       "notes": "",
-      "habitation": "Chomlaeng-Yai",
+      "habitation": "Houay Ka",
       "examen": "Pâleur conjonctivale, asthénie. Ménorragies.",
       "constantes": {
         "poids": 48,
@@ -639,7 +639,7 @@
       "tranche": "16-60 ans",
       "genre": "Masculin",
       "notes": "Conseils diététiques.",
-      "habitation": "Chomxangdong",
+      "habitation": "Chomexangdong",
       "examen": "Soif, polyurie. Découverte de diabète.",
       "constantes": {
         "poids": 84,
@@ -693,7 +693,7 @@
       "tranche": "16-60 ans",
       "genre": "Masculin",
       "notes": "",
-      "habitation": "Chaeng",
+      "habitation": "Done Chaeng",
       "examen": "Fièvre depuis 6 jours, douleurs abdominales, eau non bouillie.",
       "constantes": {
         "pouls": 88,
@@ -766,7 +766,7 @@
       "tranche": "16-60 ans",
       "genre": "Masculin",
       "notes": "",
-      "habitation": "Chomxangdong",
+      "habitation": "Chomexangdong",
       "examen": "Plaie de l'avant-bras par machette, propre, suturée. Vaccin antitétanique à jour selon le patient.",
       "constantes": {
         "tas": 124,
@@ -825,7 +825,7 @@
       "tranche": "16-60 ans",
       "genre": "Masculin",
       "notes": "Réduire le sel.",
-      "habitation": "Chomphou",
+      "habitation": "Chomephou",
       "examen": "Bonne tolérance. Pas d'œdème.",
       "constantes": {
         "poids": 68.5,
@@ -885,7 +885,7 @@
       "tranche": "16-60 ans",
       "genre": "Masculin",
       "notes": "",
-      "habitation": "Chomphou",
+      "habitation": "Chomephou",
       "examen": "Une crise en août (rupture de traitement).",
       "constantes": {
         "poids": 61
@@ -932,7 +932,7 @@
     },
     {
       "date": "2026-10-14",
-      "lieu": "Ban Hom Xai",
+      "lieu": "Louangtong",
       "medecin1": "Dr. Moreau",
       "medecin2": "",
       "nom": "PHET",
@@ -941,7 +941,7 @@
       "tranche": "16-60 ans",
       "genre": "Féminin",
       "notes": "",
-      "habitation": "Ban Hom Xai",
+      "habitation": "Louangtong",
       "examen": "Grossesse évolutive, hauteur utérine 20 cm, BCF perçus.",
       "constantes": {
         "poids": 56,
@@ -1011,7 +1011,7 @@
     },
     {
       "date": "2026-10-14",
-      "lieu": "Ban Hom Xai",
+      "lieu": "Louangtong",
       "medecin1": "Dr. Moreau",
       "medecin2": "",
       "nom": "DOUANGSY",
@@ -1020,7 +1020,7 @@
       "tranche": "16-60 ans",
       "genre": "Féminin",
       "notes": "",
-      "habitation": "Ban Hom Xai",
+      "habitation": "Louangtong",
       "examen": "",
       "constantes": {
         "tas": 112,
@@ -1064,7 +1064,7 @@
     },
     {
       "date": "2026-10-15",
-      "lieu": "Chom-Oi",
+      "lieu": "Ngone",
       "medecin1": "Dr. Dupont",
       "medecin2": "",
       "nom": "BOUNMA",
@@ -1073,7 +1073,7 @@
       "tranche": "0-5 ans",
       "genre": "Masculin",
       "notes": "",
-      "habitation": "Chom-Oi",
+      "habitation": "Ngone",
       "examen": "Rhinorrhée, tympans normaux, gorge rouge.",
       "constantes": {
         "poids": 15,
@@ -1139,7 +1139,7 @@
     },
     {
       "date": "2026-10-15",
-      "lieu": "Chom-Oi",
+      "lieu": "Ngone",
       "medecin1": "Dr. Dupont",
       "medecin2": "",
       "nom": "PHOMMA",
@@ -1148,7 +1148,7 @@
       "tranche": "6-15 ans",
       "genre": "Masculin",
       "notes": "",
-      "habitation": "Chom-Oi",
+      "habitation": "Ngone",
       "examen": "Douleurs abdominales, prurit anal.",
       "constantes": {
         "poids": 21
@@ -1199,7 +1199,7 @@
       "tranche": "16-60 ans",
       "genre": "Féminin",
       "notes": "",
-      "habitation": "Chomphou",
+      "habitation": "Chomephou",
       "examen": "Récidive des épigastralgies à l'arrêt du traitement.",
       "constantes": {
         "poids": 53
@@ -1250,7 +1250,7 @@
       "tranche": "16-60 ans",
       "genre": "Féminin",
       "notes": "",
-      "habitation": "Chomlaeng-Noy",
+      "habitation": "Kiewkhouy",
       "examen": "Brûlures mictionnelles depuis 2 jours. BU : leucocytes +, nitrites +.",
       "constantes": {
         "temp": 37.4
@@ -1305,7 +1305,7 @@
       "tranche": "16-60 ans",
       "genre": "Masculin",
       "notes": "Départ en bateau organisé par la famille.",
-      "habitation": "Chomxangdong",
+      "habitation": "Chomexangdong",
       "examen": "Douleur fosse iliaque droite depuis 24 h, défense, Blumberg +.",
       "constantes": {
         "tas": 118,
@@ -1365,7 +1365,7 @@
       "tranche": "16-60 ans",
       "genre": "Masculin",
       "notes": "",
-      "habitation": "Chomxangdong",
+      "habitation": "Chomexangdong",
       "examen": "Amélioration, perte de 4 kg.",
       "constantes": {
         "poids": 80,
@@ -1417,7 +1417,7 @@
     },
     {
       "date": "2026-10-20",
-      "lieu": "Chaeng",
+      "lieu": "Done Chaeng",
       "medecin1": "Dr. Dupont",
       "medecin2": "",
       "nom": "KEO",
@@ -1426,7 +1426,7 @@
       "tranche": "16-60 ans",
       "genre": "Masculin",
       "notes": "",
-      "habitation": "Chaeng",
+      "habitation": "Done Chaeng",
       "examen": "",
       "constantes": {
         "poids": 76,
@@ -1500,7 +1500,7 @@
     },
     {
       "date": "2026-10-20",
-      "lieu": "Chaeng",
+      "lieu": "Done Chaeng",
       "medecin1": "Dr. Dupont",
       "medecin2": "",
       "nom": "KONG",
@@ -1509,7 +1509,7 @@
       "tranche": "16-60 ans",
       "genre": "Féminin",
       "notes": "",
-      "habitation": "Chaeng",
+      "habitation": "Done Chaeng",
       "examen": "Pollakiurie, brûlures. BU positive.",
       "constantes": {},
       "allergies": "",
@@ -1552,7 +1552,7 @@
     },
     {
       "date": "2026-10-21",
-      "lieu": "Chomlaeng-Yai",
+      "lieu": "Houay Ka",
       "medecin1": "Dr. Bernard",
       "medecin2": "",
       "nom": "SENG",
@@ -1561,7 +1561,7 @@
       "tranche": "0-5 ans",
       "genre": "Féminin",
       "notes": "",
-      "habitation": "Chomlaeng-Yai",
+      "habitation": "Houay Ka",
       "examen": "Otalgie droite, tympan bombé.",
       "constantes": {
         "poids": 12.5,
@@ -1626,7 +1626,7 @@
     },
     {
       "date": "2026-10-21",
-      "lieu": "Chom-Oi",
+      "lieu": "Ngone",
       "medecin1": "Dr. Bernard",
       "medecin2": "",
       "nom": "BOUA",
@@ -1635,7 +1635,7 @@
       "tranche": "16-60 ans",
       "genre": "Féminin",
       "notes": "",
-      "habitation": "Chom-Oi",
+      "habitation": "Ngone",
       "examen": "Première grossesse, nausées.",
       "constantes": {
         "poids": 47,
@@ -1696,7 +1696,7 @@
       "tranche": "16-60 ans",
       "genre": "Féminin",
       "notes": "",
-      "habitation": "Chomlaeng-Noy",
+      "habitation": "Kiewkhouy",
       "examen": "HTA découverte, contrôlée à deux reprises. Pas de signe neurologique.",
       "constantes": {
         "poids": 70,
@@ -1755,7 +1755,7 @@
       "tranche": "+60 ans",
       "genre": "Masculin",
       "notes": "Famille informée, refuse le transfert pour raisons financières.",
-      "habitation": "Chomphou",
+      "habitation": "Chomephou",
       "examen": "Hémiparésie gauche apparue il y a 2 jours. Conscient.",
       "constantes": {
         "tas": 185,
@@ -1835,7 +1835,7 @@
       "tranche": "+60 ans",
       "genre": "Masculin",
       "notes": "",
-      "habitation": "Chomphou",
+      "habitation": "Chomephou",
       "examen": "Toux productive depuis 5 jours, crépitants base droite.",
       "constantes": {
         "pouls": 96,
@@ -1920,7 +1920,7 @@
       "tranche": "0-5 ans",
       "genre": "Féminin",
       "notes": "",
-      "habitation": "Ban Hom Xai",
+      "habitation": "Louangtong",
       "examen": "Nourrisson de 6 mois, bon développement, allaitement maternel.",
       "constantes": {
         "poids": 7.8,
@@ -1952,7 +1952,7 @@
       "tranche": "16-60 ans",
       "genre": "Masculin",
       "notes": "",
-      "habitation": "Chaeng",
+      "habitation": "Done Chaeng",
       "examen": "Odynophagie, amygdales érythémato-pultacées.",
       "constantes": {
         "temp": 38.7
