@@ -102,6 +102,28 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
   console.log('Vraie app hors ligne :', await app.title(), '|', (await etat(app)).c, 'consultations');
   await ctx.setOffline(false);
 
+  // 8. Démo publiée seule, sur son propre site (https://pakbeng-entrainement.github.io/) : le dossier demo/ servi à la racine
+  //    d'une autre adresse (autre port = autre origine) doit tout trouver chez lui, y compris hors ligne
+  const cfg = fs.existsSync(_path.join(RACINE, '_config.yml')) ? fs.readFileSync(_path.join(RACINE, '_config.yml'), 'utf8') : '';
+  console.log('Site de l\'application : demo/ exclu :', /^exclude:[\s\S]*^\s+-\s+demo\s*$/m.test(cfg),
+    '| renvois vers ../ dans la démo :', ['index.html', 'sw.js', 'manifest.webmanifest'].filter(f => fs.readFileSync(_path.join(RACINE, 'demo', f), 'utf8').includes('../')).length);
+  const RDEMO = _path.join(RACINE, 'demo');
+  const srv2 = http.createServer((q, r) => {
+    let f = _path.join(RDEMO, decodeURIComponent(q.url.split('?')[0])); if (f.endsWith(_path.sep) || f.endsWith('/')) f = _path.join(f, 'index.html');
+    fs.readFile(f, (e, d) => { if (e) { r.writeHead(404); r.end(); } else { r.writeHead(200, { 'Content-Type': TYPES[_path.extname(f)] || 'application/octet-stream', 'Cache-Control': 'no-cache' }); r.end(d); } });
+  }).listen(0);
+  const ctx2 = await b.newContext({ locale: 'fr-FR', viewport: { width: 800, height: 1280 } });
+  const seule = await ctx2.newPage(); seule.on('pageerror', e => console.log('ERR', e.message));
+  const absents = []; seule.on('response', r => { if (r.status() === 404) absents.push(new URL(r.url()).pathname); });
+  await seule.goto(`http://127.0.0.1:${srv2.address().port}/`); await seule.waitForTimeout(3000);
+  await seule.reload(); await seule.waitForTimeout(3000);
+  console.log('Démo seule, à la racine :', JSON.stringify(await etat(seule)), '| fichiers introuvables :', absents.length ? absents.join(', ') : 'aucun',
+    '| service worker :', await seule.evaluate(async () => { const r = await navigator.serviceWorker.getRegistration(); return r ? new URL(r.scope).pathname : 'aucun'; }));
+  await ctx2.setOffline(true);
+  await seule.reload(); await seule.waitForTimeout(3000);
+  console.log('Démo seule hors ligne :', JSON.stringify(await etat(seule)), '| Excel :', await seule.evaluate(() => chargerXLSX()));
+  await ctx2.close(); srv2.close();
+
   console.log('Erreurs : aucune');
   await b.close(); srv.close();
 })();

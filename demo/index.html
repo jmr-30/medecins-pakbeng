@@ -8733,7 +8733,7 @@ async function importerJSON(input) {
 // ═══════════════════════════════════════════════════════════════════
 let _xlsxPromesse = null;
 // Bibliothèque Excel : d'abord la copie livrée avec l'application (lib/), sinon internet
-const SOURCES_XLSX = ['../lib/xlsx.full.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'];
+const SOURCES_XLSX = ['lib/xlsx.full.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'];
 function chargerScript(src, delai) {
   return new Promise(resolve => {
     const s = document.createElement('script');

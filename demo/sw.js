@@ -4,7 +4,7 @@
 const CACHE = 'medecins-pakbeng-demo-v1';
 // Même adresse que la version d'entraînement (dossier demo/) : chacune ne gère que ses propres caches et pages
 const MES_CACHES = 'medecins-pakbeng-demo-v';
-const COEUR = ['./', './index.html', './manifest.webmanifest', '../lib/xlsx.full.min.js', './demo_data.json', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png'];
+const COEUR = ['./', './index.html', './manifest.webmanifest', './lib/xlsx.full.min.js', './demo_data.json', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png'];
 const EXTERNES = [];   // tout est livré avec l'application (y compris la bibliothèque Excel dans lib/)
 
 self.addEventListener('install', e => {

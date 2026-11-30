@@ -12,7 +12,13 @@
 //  – elle donne accès aux tutos vidéo (demo/tutos/*.mp4, produits par outils/tutos/) : menu « Entraînement »
 //    et boutons « ▶ Tuto vidéo » aux trois endroits concernés. Les vidéos ne sont pas gardées pour le hors ligne.
 //
-// À relancer après CHAQUE modification de index.html, puis publier demo/ avec l'application.
+// Adresse : la démo est publiée À PART, sur https://pakbeng-entrainement.github.io/ (dépôt
+// pakbeng-entrainement/pakbeng-entrainement.github.io), et PAS sur le site de l'application : deux adresses de base
+// différentes, pour qu'effacer les données de l'une (désinstallation, réglages du navigateur) ne touche jamais l'autre.
+// Le dossier demo/ est donc autonome (il contient sa propre copie de lib/) et n'est pas servi par
+// medecins-pakbeng.github.io (_config.yml l'exclut). Publication : node outils/publier-demo.js (voir ce script).
+//
+// À relancer après CHAQUE modification de index.html, puis publier la démo (outils/publier-demo.js).
 // Si une des retouches ne trouve plus son repère dans index.html, le script s'arrête avec un message : il faut alors
 // adapter ce script, jamais publier une démo incomplète.
 const fs = require('fs'), path = require('path');
@@ -68,7 +74,6 @@ remplacer('<div class="header-titles" style="flex:1;min-width:0">',
 remplacer('  </div>\n</div>\n\n<div class="app">',
   '  </div>\n  <div class="bandeau-demo">🎓 Version d\'entraînement — patients et stock fictifs</div>\n</div>\n\n<div class="app">');
 remplacer('<button class="btn-back" id="btnPlus"', '<button class="btn-back" id="btnEntrainement" onclick="menuEntrainement()" title="Entraînement">🎓<span class="lib-entrainement"> Entraînement</span></button>\n    <button class="btn-back" id="btnPlus"');
-remplacer("const SOURCES_XLSX = ['lib/xlsx.full.min.js'", "const SOURCES_XLSX = ['../lib/xlsx.full.min.js'");
 
 // 3. Sauvegardes : nommées et marquées « DEMO »
 remplacer("function prefixeFichier() { return 'Pakbeng_' +", "function prefixeFichier() { return 'Pakbeng_DEMO_' +");
@@ -92,6 +97,9 @@ remplacer('<div id="etatProtection" style="font-size:.88rem;line-height:1.7"></d
 remplacer('init().catch(afficherErreurBase);', fs.readFileSync(path.join(__dirname, 'demo-demarrage.js'), 'utf8') + '\ndemarrerDemo().catch(afficherErreurBase);');
 
 fs.writeFileSync(path.join(DEMO, 'index.html'), html);
+// Bibliothèque Excel : copie dans demo/lib/ (la démo est publiée seule, sans le reste du site)
+fs.mkdirSync(path.join(DEMO, 'lib'), { recursive: true });
+fs.copyFileSync(path.join(RACINE, 'lib', 'xlsx.full.min.js'), path.join(DEMO, 'lib', 'xlsx.full.min.js'));
 
 // 5. Manifeste et service worker propres à la démo
 const manifeste = JSON.parse(fs.readFileSync(path.join(RACINE, 'manifest.webmanifest'), 'utf8'));
@@ -103,13 +111,17 @@ fs.writeFileSync(path.join(DEMO, 'manifest.webmanifest'), JSON.stringify(manifes
 let sw = fs.readFileSync(path.join(RACINE, 'sw.js'), 'utf8');
 const swAvant = sw;
 sw = sw.replace("const CACHE = 'medecins-pakbeng-v1';", "const CACHE = 'medecins-pakbeng-demo-v1';")
-  .replace("'./lib/xlsx.full.min.js'", "'../lib/xlsx.full.min.js', './demo_data.json'")
+  .replace("'./lib/xlsx.full.min.js'", "'./lib/xlsx.full.min.js', './demo_data.json'")
   .replace("const MES_CACHES = 'medecins-pakbeng-v';", "const MES_CACHES = 'medecins-pakbeng-demo-v';")
   .replace(/^\/\/ Service worker — Les Médecins de Pakbeng$/m, '// Service worker — Les Médecins de Pakbeng, version d\'ENTRAÎNEMENT (fichier généré par outils/generer-demo.js)')
   // Tutos vidéo : toujours lus par le réseau (lecture par morceaux, et rien de lourd dans le cache)
   .replace("  // La page de l'application : version en cache tout de suite", "  if (url.pathname.includes('/tutos/')) return;\n\n  // La page de l'application : version en cache tout de suite");
-for (const repere of ['medecins-pakbeng-demo-v1', '../lib/xlsx', "MES_CACHES = 'medecins-pakbeng-demo-v'", 'ENTRAÎNEMENT', "includes('/tutos/')"])
+for (const repere of ['medecins-pakbeng-demo-v1', "'./demo_data.json'", "MES_CACHES = 'medecins-pakbeng-demo-v'", 'ENTRAÎNEMENT', "includes('/tutos/')"])
   if (!sw.includes(repere) || sw === swAvant) { console.error('✗ sw.js : repère absent après retouche : ' + repere); process.exit(1); }
 fs.writeFileSync(path.join(DEMO, 'sw.js'), sw);
 
-console.log(`✓ demo/index.html, demo/manifest.webmanifest et demo/sw.js générés (${nbLs} accès aux préférences redirigés).`);
+// Contrôle : rien dans la démo ne doit aller chercher un fichier hors de son dossier
+for (const f of ['index.html', 'sw.js', 'manifest.webmanifest'])
+  if (fs.readFileSync(path.join(DEMO, f), 'utf8').includes('../')) { console.error('✗ demo/' + f + ' fait référence au dossier parent (../)'); process.exit(1); }
+
+console.log(`✓ demo/index.html, demo/manifest.webmanifest, demo/sw.js et demo/lib/ générés (${nbLs} accès aux préférences redirigés).`);

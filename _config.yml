@@ -1,0 +1,9 @@
+# GitHub Pages (site https://medecins-pakbeng.github.io/) : dossiers du dépôt qui ne sont PAS publiés.
+# - demo/ : la version d'entraînement est publiée à part, sur https://pakbeng-entrainement.github.io/
+#   (adresse de base différente, pour que ses données ne partagent rien avec celles de la vraie application) ;
+# - outils/ et tests/ : utiles seulement pour le développement.
+exclude:
+  - demo
+  - outils
+  - tests
+  - README.md
