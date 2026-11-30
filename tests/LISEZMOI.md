@@ -8,7 +8,7 @@ aux données de la tablette et ne modifient pas le fichier de l'application.
 
 - Un ordinateur (Windows, Mac ou Linux) avec **Node.js** version 18 ou plus récente (https://nodejs.org).
 - Une connexion Internet la première fois, pour installer les outils.
-- Le dépôt GitHub `jmr-30/medecins-pakbeng`, dont les fichiers sont rangés ainsi :
+- Le dépôt GitHub `medecins-pakbeng/medecins-pakbeng.github.io`, dont les fichiers sont rangés ainsi :
 
 ```
 index.html           ← l'application (celle publiée sur GitHub Pages)
