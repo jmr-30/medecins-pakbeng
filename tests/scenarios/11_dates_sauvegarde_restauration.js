@@ -5,9 +5,9 @@ const _cr = require('./_chromium');
 const { chromium } = require('playwright');
 const XL = require('fs').readFileSync(require.resolve('xlsx/dist/xlsx.full.min.js'), 'utf8');
 const URL = 'file://' + APP;
-async function page(b, tz, heure) {
+async function page(b, tz, heure, role) {
   const ctx = await b.newContext({ locale: 'fr-FR', timezoneId: tz, viewport: { width: 900, height: 1100 } });
-  const p = await ctx.newPage(); await _cr.role(p); p.on('pageerror', e => console.log('ERR', e.message));
+  const p = await ctx.newPage(); await _cr.role(p, role); p.on('pageerror', e => console.log('ERR', e.message));
   if (heure) await p.clock.install({ time: new Date(heure) });
   await p.goto(URL); 
   if (heure) await p.clock.runFor(3000); else await p.waitForTimeout(2500);
@@ -30,8 +30,8 @@ async function page(b, tz, heure) {
     console.log(tz, JSON.stringify(r));
     await p.context().close();
   }
-  // ── 2. Sauvegarde automatique (dossier simulé), 3. perte, 4. import ancien
-  const p = await page(b, 'Asia/Vientiane');
+  // ── 2. Sauvegarde automatique (dossier simulé, sur PC : appareil de la pharmacienne), 3. perte, 4. import ancien
+  const p = await page(b, 'Asia/Vientiane', null, 'pharmacie');
   console.log('Stockage :', await p.evaluate(() => _etatStockage));
   await p.evaluate(() => {
     window.__ecrits = [];

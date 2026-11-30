@@ -8,7 +8,7 @@ const R = require('./_relais');
   const r = await p.evaluate(async () => ({
     boutonImportDonnees: [...document.querySelectorAll('button')].some(x => /Importer \.xlsx/.test(x.textContent)),
     champFichier: !!document.getElementById('importFile'), fenetre: !!document.getElementById('importModal'), fonction: typeof window.importerExcel,
-    exportExcel: [...document.querySelectorAll('button')].some(x => /Télécharger \(\.xlsx\)/.test(x.textContent)) && typeof exporterExcel === 'function',
+    exportExcel: [...document.querySelectorAll('button')].some(x => /Exporter les statistiques \(Excel\)/.test(x.textContent)) && typeof exporterExcel === 'function',
     importStockInitial: !!document.getElementById('importStockFile') && typeof importerStockInitial === 'function',
     feuillesExport: (await genererWorkbook()).SheetNames.join(', '),
   }));

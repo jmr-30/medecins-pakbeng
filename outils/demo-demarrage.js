@@ -80,7 +80,7 @@ async function fichierPharmacieDemo() {
 // Ils ne sont pas gardés pour le hors ligne : on s'entraîne avant le départ, avec une connexion.
 const TUTOS_DEMO = [
   { id: 'consultation', titre: 'Une consultation complète', duree: '2 min' },
-  { id: 'vendredi', titre: 'Le vendredi soir : envoyer la sauvegarde', duree: '1 min' },
+  { id: 'sauvegarde', titre: 'Chaque soir (et le vendredi) : sauvegarder', duree: '1 min' },
   { id: 'lundi', titre: 'Le lundi matin : reprendre le fichier de la pharmacienne', duree: '1 min' },
 ];
 

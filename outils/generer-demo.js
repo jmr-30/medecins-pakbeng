@@ -86,7 +86,7 @@ remplacer('<span id="consultTitre">Enregistrer une consultation</span>',
   '<span id="consultTitre">Enregistrer une consultation</span>\n    <button class="btn-tuto" onclick="ouvrirTuto(\'consultation\')">▶ Tuto vidéo</button>');
 remplacer('<div id="etatProtection" style="font-size:.88rem;line-height:1.7"></div>',
   '<div id="etatProtection" style="font-size:.88rem;line-height:1.7"></div>\n' +
-  '      <button class="btn-tuto" onclick="ouvrirTuto(\'vendredi\')">▶ Tuto vidéo : le vendredi soir (1 min)</button>');
+  '      <button class="btn-tuto" onclick="ouvrirTuto(\'sauvegarde\')">▶ Tuto vidéo : sauvegarder chaque soir (1 min)</button>');
 
 // 4. Démarrage : données fictives chargées toutes seules, et menu « Entraînement »
 remplacer('init().catch(afficherErreurBase);', fs.readFileSync(path.join(__dirname, 'demo-demarrage.js'), 'utf8') + '\ndemarrerDemo().catch(afficherErreurBase);');

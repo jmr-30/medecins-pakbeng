@@ -9,6 +9,8 @@ const { demarrer, E, OX, OY, Z } = require('./commun');
 
   // Préparation (non filmée) : le fichier « de la pharmacienne » est fabriqué par la démo elle-même
   await cadreApp().evaluate(() => { window.__f = []; telechargerBlob = (bl, n) => window.__f.push({ bl, n }); });
+  // Comme sur une tablette Android : menu de partage disponible (ligne d'information sous « Sauvegarder »)
+  await cadreApp().evaluate(() => { navigator.canShare = () => true; majBoutonDrive(); });
   cadreApp().evaluate(() => fichierPharmacieDemo()).catch(() => {});
   await attendre(1500);
   const fic = await cadreApp().evaluate(async () => { const x = window.__f.pop(); return { n: x.n, t: await x.bl.text() }; });
@@ -29,18 +31,18 @@ const { demarrer, E, OX, OY, Z } = require('./commun');
   await attendre(2800); await photo('accueil');
   await toucher(app.getByRole('button', { name: /Stock · Stats · Config/ }));
 
-  // Descendre jusqu'au bouton vert
-  await legende('Descendez tout en bas,<br>jusqu\'à <b>« Export &amp; Import »</b>.');
+  // Descendre jusqu'au bloc « Relais avec la pharmacienne »
+  await legende('Descendez jusqu\'au bloc<br><b>« Relais avec la pharmacienne »</b>.');
   await attendre(1500);
   const btnReprendre = app.getByRole('button', { name: /Reprendre les données d'une sauvegarde/ });
-  const btnRestaurer = app.getByRole('button', { name: /Restaurer \.json/ });
+  const outilsAvances = app.locator('#outilsAvances');
   await defiler(btnReprendre, 'center');
   await attendre(1300);
   await cadre(btnReprendre);
   await legende('Touchez le bouton vert<br><b>« 🔁 Reprendre les données d\'une sauvegarde »</b>.');
   await attendre(3500); await photo('reprendre');
-  await cadre(btnRestaurer, 'cadre2');
-  await legende('<span class="attention">⚠ Pas « Restaurer .json » :</span><br>ce bouton-là ne sert que pour une tablette vide.');
+  await cadre(outilsAvances, 'cadre2');
+  await legende('<span class="attention">⚠ Pas les « Outils avancés » :</span><br>« Restaurer .json » ne sert que pour une tablette vide.');
   await attendre(4200); await photo('restaurer');
   await cadre(null); await cadre(null, 'cadre2');
   await legende('Touchez le <b>bouton vert</b>.');

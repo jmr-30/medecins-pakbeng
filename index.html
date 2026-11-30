@@ -1005,13 +1005,23 @@ table.data-table tr:last-child td {
   border-radius:       var(--radius);
   padding:       14px 14px 10px;
   box-shadow:       var(--ombre);
-  border-left:       4px solid #1a73e8;
+  border-left:       4px solid var(--vert);
   margin-bottom:       4px;
 }
-.drive-card-top {
-  display:       flex;
-  gap:       10px;
-  align-items:       stretch;
+/* ── OUTILS AVANCÉS (repliés par défaut) ────────────────────────── */
+.outils-avances {
+  margin-top:       20px;
+  border:       1.5px dashed var(--sable-fonce);
+  border-radius:       var(--radius);
+  padding:       10px 14px;
+  background:       var(--blanc);
+}
+.outils-avances > summary {
+  cursor:       pointer;
+  font-size:       .82rem;
+  font-weight:       700;
+  color:       var(--brun-doux);
+  padding:       4px 0;
 }
 
 /* ── RAPPEL EXPORT ──────────────────────────────────────────────── */
@@ -1611,62 +1621,62 @@ button[onclick^="supprimerItem"], .btn-sortir-lot, #missionBadge button {
     </button>
   </div>
 
-  <div class="section-label">Export &amp; import</div>
-
-  <!-- Bouton Drive -->
+  <div class="section-label">Sauvegarde</div>
   <div class="drive-card" id="driveCard">
-    <div class="drive-card-top">
-      <button class="btn" id="btnDrive" onclick="exporterVersDrive()"
-        style="flex:1;background:#5f6368;color:#fff;gap:8px">
-        <span aria-hidden="true">☁️</span>
-        Exporter vers Drive
-      </button>
-      <button class="btn btn-secondary" id="btnChoisirDrive" onclick="choisirDossierDrive()"
-        style="flex:none;padding:10px 14px;font-size:.82rem;white-space:nowrap">
-        📂 Choisir dossier
-      </button>
-    </div>
+    <button class="btn" id="btnDrive" onclick="exporterVersDrive()"
+      style="width:100%;background:var(--vert);color:#fff;font-weight:800;gap:8px">
+      💾 Sauvegarder
+    </button>
     <div id="driveInfo" style="font-size:.72rem;color:var(--texte-doux);margin-top:6px;padding:0 2px">
-      Non configuré — choisissez un dossier Drive ci-dessous
-    </div>
-    <div id="driveNonSupporte" style="display:none;font-size:.75rem;color:var(--orange);margin-top:6px;padding:4px 8px;background:var(--orange-clair);border-radius:6px">
-      ⚠ Ce navigateur ne permet pas de choisir un dossier : la sauvegarde passe par le menu de partage (Drive, e-mail…) ou par un téléchargement.<br>
-      <span style="color:var(--brun-doux)">Sur Android, mettez Chrome à jour : à partir de la version 132, le choix d'un dossier est possible.</span>
+      Envoie la sauvegarde (.json) dans le Drive de l'association, par le menu de partage
     </div>
   </div>
 
-  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;">
-    <button class="btn btn-export" style="flex:1;min-width:160px" onclick="exporterExcel()">
-      📥 Télécharger (.xlsx)
-    </button>
-  </div>
-  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;">
-    <button class="btn btn-secondary" style="flex:1;min-width:160px;border-color:var(--vert);color:var(--vert)" onclick="exporterJSON()">
-      🗄️ Sauvegarder base (.json)
-    </button>
-    <button class="btn btn-secondary" style="flex:1;min-width:160px;border-color:var(--vert);color:var(--vert)" onclick="document.getElementById('importJSONFile').click()">
-      📂 Restaurer .json
-    </button>
-    <input type="file" id="importJSONFile" accept=".json" style="display:none" onchange="importerJSON(this)">
-  </div>
-  <button class="btn" style="width:100%;margin-top:8px;background:var(--vert);color:#fff;font-weight:800" onclick="document.getElementById('repriseJSONFile').click()">
+  <div class="section-label">Relais avec la pharmacienne</div>
+  <button class="btn" style="width:100%;background:var(--vert);color:#fff;font-weight:800" onclick="document.getElementById('repriseJSONFile').click()">
     🔁 Reprendre les données d'une sauvegarde
   </button>
   <input type="file" id="repriseJSONFile" accept=".json" style="display:none" onchange="reprendreSauvegarde(this)">
   <button class="btn btn-secondary" id="btnAnnulerReprise" style="display:none;width:100%;margin-top:8px" onclick="annulerDerniereReprise()">↩ Annuler la dernière reprise</button>
   <div style="margin-top:8px;font-size:.72rem;color:var(--brun-clair);padding:8px 12px;background:var(--sable-fonce);border-radius:7px;line-height:1.5">
-    💡 <strong>Passage de relais</strong> (tablette ⇄ pharmacienne) : « Reprendre les données » <strong>remplace</strong> les données de cet appareil par celles de la sauvegarde, corrections et annulations comprises. Les saisies faites ici et absentes de la sauvegarde sont conservées. En cas d'erreur de fichier, « Annuler la dernière reprise » remet les données d'avant.<br>
-    <strong>Restaurer .json</strong> ne fait qu'<strong>ajouter</strong> ce qui manque : à réserver à un appareil vide.
+    💡 <strong>Passage de relais</strong> (tablette ⇄ pharmacienne) : « Reprendre les données » <strong>remplace</strong> les données de cet appareil par celles de la sauvegarde, corrections et annulations comprises. Les saisies faites ici et absentes de la sauvegarde sont conservées. En cas d'erreur de fichier, « Annuler la dernière reprise » remet les données d'avant.
   </div>
-  <div style="margin-top:10px;">
-    <button class="btn btn-secondary" style="width:100%;border:1.5px dashed var(--brun-clair);color:var(--brun-doux)"
+
+  <div class="section-label">Rapports</div>
+  <button class="btn btn-export" style="width:100%" onclick="exporterExcel()">
+    📊 Exporter les statistiques (Excel)
+  </button>
+  <div style="margin-top:6px;font-size:.72rem;color:var(--texte-doux);padding:0 2px">
+    Rapport à ouvrir dans Excel. Ce n'est pas une sauvegarde : il ne se reprend pas dans l'application.
+  </div>
+
+  <details id="outilsAvances" class="outils-avances">
+    <summary>🧰 Outils avancés</summary>
+    <div style="font-size:.72rem;color:var(--brun-clair);margin:8px 0 10px;line-height:1.5">
+      À n'utiliser qu'en cas de besoin précis (tablette neuve, panne, installation). Pour la sauvegarde de chaque soir, utilisez « Sauvegarder ».
+    </div>
+    <button class="btn btn-secondary" style="width:100%;border-color:var(--vert);color:var(--vert)" onclick="exporterJSON()">
+      🗄️ Enregistrer la sauvegarde dans cet appareil (.json)
+    </button>
+    <button class="btn btn-secondary" style="width:100%;margin-top:8px;border-color:var(--rouge);color:var(--rouge)" onclick="document.getElementById('importJSONFile').click()">
+      📂 Restaurer .json (appareil vide seulement)
+    </button>
+    <button class="btn btn-secondary" id="btnChoisirDrive" style="width:100%;margin-top:8px;display:none" onclick="choisirDossierDrive()">
+      📂 Choisir un dossier de sauvegarde automatique
+    </button>
+    <button class="btn btn-secondary" style="width:100%;margin-top:8px;border:1.5px dashed var(--brun-clair);color:var(--brun-doux)"
       onclick="document.getElementById('importStockFile').click()">
       📦 Importer stock initial (fichier pharmacienne)
     </button>
-    <input type="file" id="importStockFile" accept=".xlsx" style="display:none" onchange="importerStockInitial(this)">
-  </div>
-  <div style="margin-top:8px;font-size:.75rem;color:var(--texte-doux);text-align:center;padding-bottom:4px;">
-    Données stockées localement · Exportez régulièrement
+    <div style="margin-top:8px;font-size:.72rem;color:var(--brun-clair);padding:8px 12px;background:var(--sable-fonce);border-radius:7px;line-height:1.5">
+      <strong>Enregistrer dans cet appareil</strong> : le fichier reste dans l'appareil, il ne protège pas si l'appareil est perdu.<br>
+      <strong>Restaurer .json</strong> ne fait qu'<strong>ajouter</strong> ce qui manque : à réserver à un appareil vide. Sinon, utilisez « Reprendre les données ».
+    </div>
+  </details>
+  <input type="file" id="importJSONFile" accept=".json" style="display:none" onchange="importerJSON(this)">
+  <input type="file" id="importStockFile" accept=".xlsx" style="display:none" onchange="importerStockInitial(this)">
+  <div style="margin-top:10px;font-size:.75rem;color:var(--texte-doux);text-align:center;padding-bottom:4px;">
+    Données stockées dans cet appareil · Sauvegardez chaque soir
   </div>
 </div>
 
@@ -2415,20 +2425,20 @@ button[onclick^="supprimerItem"], .btn-sortir-lot, #missionBadge button {
       Les sauvegardes sont à envoyer dans le <strong>Google Drive de l'association</strong> (<em>medecinspakbeng@gmail.com</em>).
       Il suffit que l'application <strong>Google Drive</strong> soit installée sur la tablette et connectée à ce compte.
       Elles s'y synchronisent dès qu'il y a du wifi, et le coordinateur peut les consulter depuis la France.
-      <div id="aideDossier" style="margin-top:12px">
-        <div style="font-weight:800;color:var(--brun);margin-bottom:6px">Option 1 — Sauvegarde automatique dans un dossier</div>
+      <div id="aidePartage" style="margin-top:12px">
+        <div style="font-weight:800;color:var(--brun);margin-bottom:6px">Chaque soir (vendredi compris)</div>
         <div style="display:flex;flex-direction:column;gap:8px">
-          <div class="etape"><span class="etape-num">1</span><span>Touchez <strong>« Choisir un dossier de sauvegarde »</strong> dans la carte « Protection des données » ci-dessus.</span></div>
-          <div class="etape"><span class="etape-num">2</span><span>Choisissez un dossier de la tablette, par exemple <em>Documents › MedecinsPakbeng</em> (créez-le si besoin), ou un dossier Google Drive s'il est proposé.</span></div>
-          <div class="etape"><span class="etape-num">3</span><span>L'application y écrit ensuite une sauvegarde par jour, toute seule. À chaque ouverture, un toucher sur <strong>« Réactiver »</strong> peut être demandé.</span></div>
+          <div class="etape"><span class="etape-num">1</span><span>Touchez <strong>« Sauvegarder »</strong> sur l'accueil.</span></div>
+          <div class="etape"><span class="etape-num">2</span><span>Dans le menu de partage, choisissez <strong>Drive</strong>, puis le dossier <em>MedecinsPakbeng</em>, et validez.</span></div>
+          <div class="etape"><span class="etape-num">3</span><span>Sans réseau, Drive garde le fichier et l'envoie au retour du wifi. La sauvegarde du vendredi soir est celle que la pharmacienne reprend le week-end.</span></div>
         </div>
       </div>
-      <div id="aidePartage" style="margin-top:14px">
-        <div style="font-weight:800;color:var(--brun);margin-bottom:6px">Option 2 — Partager la sauvegarde (toujours disponible)</div>
+      <div id="aideDossier" style="margin-top:14px">
+        <div style="font-weight:800;color:var(--brun);margin-bottom:6px">Sur PC — sauvegarde automatique dans un dossier</div>
         <div style="display:flex;flex-direction:column;gap:8px">
-          <div class="etape"><span class="etape-num">1</span><span>Touchez <strong>« Sauvegarder »</strong> sur l'accueil (ou « Partager une sauvegarde » ci-dessus).</span></div>
-          <div class="etape"><span class="etape-num">2</span><span>Dans le menu de partage, choisissez <strong>Drive</strong>, puis le dossier <em>MedecinsPakbeng</em>, et validez.</span></div>
-          <div class="etape"><span class="etape-num">3</span><span>Sans réseau, Drive garde le fichier et l'envoie au retour du wifi. On peut aussi choisir un e-mail, WhatsApp ou une clé USB.</span></div>
+          <div class="etape"><span class="etape-num">1</span><span>Touchez <strong>« Choisir un dossier de sauvegarde »</strong> dans la carte « Protection des données » ci-dessus.</span></div>
+          <div class="etape"><span class="etape-num">2</span><span>Choisissez le dossier Google Drive de l'association s'il est proposé, ou un dossier de l'ordinateur.</span></div>
+          <div class="etape"><span class="etape-num">3</span><span>L'application y écrit ensuite une sauvegarde par jour, toute seule. À chaque ouverture, « Sauvegarder » la réactive en un toucher.</span></div>
         </div>
       </div>
     </div>
@@ -5404,7 +5414,7 @@ async function reprendreSauvegarde(input, fichier) {
     const blob = await genererBlobJSON(); const nom = `${prefixeFichier()}_avant_reprise_${horodatageFichier()}.json`;
     copieAvant = { le: new Date().toISOString(), fichier: file.name, repere: localStorage.getItem('base_reprise'), donnees: JSON.parse(await blob.text()) };
     telechargerBlob(blob, nom);
-    if (_driveDirectoryHandle && _dossierAutorise) { try { await ecrireDansDossierDrive(nom, blob); } catch(e) {} }
+    if (dossierUtilisable() && _dossierAutorise) { try { await ecrireDansDossierDrive(nom, blob); } catch(e) {} }
   } catch(e) { toast('❌ Copie de sécurité impossible : rien n\'a été modifié', 'error'); return; }
 
   // Mission et repère de la dernière reprise. Si c'est une sauvegarde de CET appareil qui est restaurée (retour en arrière),
@@ -8296,6 +8306,7 @@ async function demanderStockagePersistant() {
 // Dossier de sauvegarde mémorisé d'une session à l'autre
 async function restaurerDossierSauvegarde() {
   try {
+    if (!dossierAutoPermis()) return;   // tablette : la sauvegarde passe toujours par le partage vers Drive
     const hdl = await getParam(CLE_DOSSIER, null);
     if (!hdl || typeof hdl.queryPermission !== 'function') return;
     _driveDirectoryHandle = hdl;
@@ -8321,7 +8332,7 @@ async function reactiverDossierSauvegarde() {
 // Écrit une sauvegarde du jour dans le dossier (le fichier du jour est remplacé ; un fichier par jour est conservé)
 async function sauvegardeAuto() {
   clearTimeout(_sauvegardeAutoTimer);
-  if (!_driveDirectoryHandle || !_dossierAutorise) return false;
+  if (!dossierUtilisable() || !_dossierAutorise) return false;
   try {
     await ecrireDansDossierDrive(`${prefixeFichier()}_auto_${dateAujourdhui()}.json`, await genererBlobJSON());
     localStorage.setItem('derniereSauvegardeAuto', new Date().toISOString());
@@ -8335,7 +8346,7 @@ async function sauvegardeAuto() {
   }
 }
 function planifierSauvegardeAuto() {
-  if (!_driveDirectoryHandle || !_dossierAutorise) return;
+  if (!dossierUtilisable() || !_dossierAutorise) return;
   clearTimeout(_sauvegardeAutoTimer);
   _sauvegardeAutoTimer = setTimeout(sauvegardeAuto, 20000);   // 20 s après la dernière modification
 }
@@ -8373,7 +8384,7 @@ async function reinitialiserApplication() {
   const nb = (await dbGetAll('consultations')).length;
   const ok = await confirmer(
     `Toutes les données de cette tablette vont être effacées : ${nb} consultation(s), le stock, les fiches médicaments, les listes, les missions et le journal.\n\n` +
-    `Une sauvegarde de ces données va d'abord être enregistrée (téléchargements${_driveDirectoryHandle && _dossierAutorise ? ' et dossier de sauvegarde' : ''}).`,
+    `Une sauvegarde de ces données va d'abord être enregistrée (téléchargements${dossierUtilisable() && _dossierAutorise ? ' et dossier de sauvegarde' : ''}).`,
     { titre: 'Réinitialiser l\'application ?', ok: 'Continuer', danger: true });
   if (!ok) return;
   // 1. Sauvegarde obligatoire de ce qui va être effacé
@@ -8381,7 +8392,7 @@ async function reinitialiserApplication() {
     const blob = await genererBlobJSON();
     const nom = `${prefixeFichier()}_avant_reinitialisation_${horodatageFichier()}.json`;
     telechargerBlob(blob, nom);
-    if (_driveDirectoryHandle && _dossierAutorise) { try { await ecrireDansDossierDrive(nom, blob); } catch(e) {} }
+    if (dossierUtilisable() && _dossierAutorise) { try { await ecrireDansDossierDrive(nom, blob); } catch(e) {} }
   } catch(e) {
     console.error(e);
     toast('❌ La sauvegarde a échoué : réinitialisation annulée', 'error');
@@ -8429,15 +8440,6 @@ async function partagerFichiers(fichiers) {
     return e && e.name === 'AbortError' ? 'annule' : 'impossible';
   }
 }
-// Bouton explicite « Partager une sauvegarde » : toujours par le menu de partage
-async function partagerSauvegarde() {
-  const blob = await genererBlobJSON();
-  const r = await partagerFichiers([new File([blob], nomFichierJSON(), { type: 'application/json' })]);
-  if (r === 'ok') { marquerExport(); majEtatProtection(); toast('✅ Sauvegarde partagée', 'success'); }
-  else if (r === 'annule') toast('Partage annulé : aucune sauvegarde envoyée', 'error');
-  else { telechargerBlob(blob, nomFichierJSON()); marquerExport(); majEtatProtection(); toast('✅ Sauvegarde téléchargée (partage indisponible)', 'success'); }
-}
-
 // ── Application installée : mise en cache hors ligne et mises à jour ──
 function enregistrerServiceWorker() {
   if (!('serviceWorker' in navigator) || !/^https?:$/.test(location.protocol)) return;
@@ -8457,20 +8459,21 @@ function majEtatProtection() {
   const lStock = { protege: '✅ <strong>Oui</strong> — le navigateur ne peut pas effacer les données de lui-même.',
     non: '⚠ <strong>Non</strong> — en cas de manque de place, le navigateur pourrait effacer les données. Les sauvegardes sont d\'autant plus importantes.',
     indisponible: '⚠ <strong>Non disponible</strong> sur ce navigateur. Les sauvegardes sont d\'autant plus importantes.', inconnu: '…' }[_etatStockage];
-  let lAuto;
-  const btnPartage = partageFichiersPossible() ? `<button class="btn btn-secondary" style="margin-top:8px;width:100%" onclick="partagerSauvegarde()">📤 Partager une sauvegarde maintenant</button>` : '';
-  if (!driveSupported()) lAuto = `❌ Non disponible sur ce navigateur. Utilisez « Sauvegarder » sur l'accueil${partageFichiersPossible() ? ' : il ouvre le menu de partage (Drive, e-mail, WhatsApp…)' : ''}. ${btnPartage}`;
-  else if (!_driveDirectoryHandle) lAuto = `❌ <strong>Non configurée.</strong> <button class="btn btn-primary" style="margin-top:8px;width:100%" onclick="choisirDossierDrive()">📂 Choisir un dossier de sauvegarde</button>`;
-  else if (!_dossierAutorise) lAuto = `⏸ <strong>En pause</strong> — dossier « ${esc(_driveDirectoryHandle.name)} ». Le navigateur demande de la réactiver à chaque ouverture. <button class="btn btn-primary" style="margin-top:8px;width:100%" onclick="reactiverDossierSauvegarde()">▶ Réactiver la sauvegarde automatique</button>`;
-  else lAuto = `✅ <strong>Active</strong> — dossier « ${esc(_driveDirectoryHandle.name)} »${auto ? `, dernière écriture le ${fmt(auto)}` : ''}. Un fichier par jour est conservé. <button class="btn btn-secondary" style="margin-top:8px;width:100%" onclick="choisirDossierDrive()">📂 Changer de dossier</button>`;
-  if (driveSupported() && btnPartage && !lAuto.includes('partagerSauvegarde')) lAuto += btnPartage;
-  const ad = document.getElementById('aideDossier'); if (ad) ad.style.display = driveSupported() ? '' : 'none';
-  const ap = document.getElementById('aidePartage'); if (ap) ap.style.display = partageFichiersPossible() ? '' : 'none';
+  // Un seul geste : « Sauvegarder », le même bouton que sur l'accueil
+  const lSauv = `${der ? fmt(der) : 'jamais'} <button class="btn btn-primary" style="margin-top:8px;width:100%;background:var(--vert);border-color:var(--vert)" onclick="exporterVersDrive()">💾 Sauvegarder</button>`;
+  // Sauvegarde automatique dans un dossier : seulement sur PC (jamais sur la tablette)
+  let lAuto = '';
+  if (dossierAutoPermis()) {
+    if (!_driveDirectoryHandle) lAuto = `❌ <strong>Non configurée.</strong> <button class="btn btn-secondary" style="margin-top:8px;width:100%" onclick="choisirDossierDrive()">📂 Choisir un dossier de sauvegarde</button>`;
+    else if (!_dossierAutorise) lAuto = `⏸ <strong>En pause</strong> — dossier « ${esc(_driveDirectoryHandle.name)} ». Le navigateur demande de la réactiver à chaque ouverture. <button class="btn btn-secondary" style="margin-top:8px;width:100%" onclick="reactiverDossierSauvegarde()">▶ Réactiver la sauvegarde automatique</button>`;
+    else lAuto = `✅ <strong>Active</strong> — dossier « ${esc(_driveDirectoryHandle.name)} »${auto ? `, dernière écriture le ${fmt(auto)}` : ''}. Un fichier par jour est conservé. <button class="btn btn-secondary" style="margin-top:8px;width:100%" onclick="choisirDossierDrive()">📂 Changer de dossier</button>`;
+  }
+  const ad = document.getElementById('aideDossier'); if (ad) ad.style.display = dossierAutoPermis() ? '' : 'none';
   el.innerHTML = `<div style="margin-bottom:10px"><div style="font-weight:800;color:var(--brun)">Cet appareil</div>${esc(libelleRole(roleAppareil()))} — les sauvegardes s'appellent « ${esc(prefixeFichier())}_… ».
       <button class="btn btn-secondary" style="margin-top:8px;width:100%" onclick="choisirRoleAppareil(false)">🏷️ Changer le rôle de l'appareil</button></div>
     <div style="margin-bottom:10px"><div style="font-weight:800;color:var(--brun)">Stockage protégé</div>${lStock}</div>
-    <div style="margin-bottom:10px"><div style="font-weight:800;color:var(--brun)">Sauvegarde automatique</div>${lAuto}</div>
-    <div><div style="font-weight:800;color:var(--brun)">Dernière sauvegarde</div>${der ? fmt(der) : 'jamais'}</div>`;
+    <div${lAuto ? ' style="margin-bottom:10px"' : ''}><div style="font-weight:800;color:var(--brun)">Dernière sauvegarde</div>${lSauv}</div>
+    ${lAuto ? `<div><div style="font-weight:800;color:var(--brun)">Sauvegarde automatique (PC)</div>${lAuto}</div>` : ''}`;
 }
 
 // ═══════════════════════════════════════════════════════════════════
@@ -8839,8 +8842,7 @@ async function exporterExcel() {
   try {
     const wb = await genererWorkbook();
     XLSX.writeFile(wb, nomFichierExport(), OPT_XLSX);
-    marquerExport();
-    toast('✅ Fichier téléchargé', 'success');
+    toast('✅ Statistiques téléchargées (Excel)', 'success');   // un rapport, pas une sauvegarde : le rappel ne change pas
   } catch(e) {
     toast(e.message === 'XLSX indisponible' ? MSG_SANS_RESEAU : '❌ Erreur lors de l\'export', 'error');
   }
@@ -8856,59 +8858,48 @@ let _driveDirectoryHandle = null;
 function driveSupported() {
   return 'showSaveFilePicker' in window || 'showDirectoryPicker' in window;
 }
+// Sauvegarde automatique dans un dossier : sur PC seulement. La tablette passe toujours par le partage vers Drive.
+function dossierAutoPermis() {
+  return 'showDirectoryPicker' in window && roleAppareil() !== 'tablette';
+}
+function dossierUtilisable() {
+  return !!_driveDirectoryHandle && roleAppareil() !== 'tablette';
+}
 
+// « Sauvegarder » : le seul geste de sauvegarde (accueil, Export & Import, Paramètres).
+// Envoie la sauvegarde complète (.json) — c'est ce fichier que la pharmacienne reprend. Pas d'Excel.
 async function exporterVersDrive() {
   toast('⏳ Préparation de la sauvegarde…', 'success');
   try {
-    // 1. La sauvegarde complète (JSON) — ne dépend jamais du réseau
-    const blobJSON = await genererBlobJSON();
+    const blobJSON = await genererBlobJSON();   // ne dépend jamais du réseau
     const nomJSON  = nomFichierJSON();
 
-    // 2. L'Excel, seulement si la bibliothèque est disponible
-    let blobXLSX = null;
-    const nomXLSX = nomFichierExport();
-    if (await chargerXLSX()) {
-      try {
-        const wb = await genererWorkbook();
-        blobXLSX = new Blob([XLSX.write(wb, { bookType: 'xlsx', type: 'array', ...OPT_XLSX })],
-          { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
-      } catch(e) { console.warn('[Export Excel]', e); }
-    }
-    const noteExcel = blobXLSX ? '' : ' — l\'export Excel se fera au retour du réseau';
-
-    // 3a. Dossier de sauvegarde mémorisé : écriture directe (réactivation en un toucher si besoin)
-    if (_driveDirectoryHandle && !_dossierAutorise) await reactiverDossierSauvegarde();
-    if (_driveDirectoryHandle && _dossierAutorise) {
+    // 1. Sur PC, dossier de sauvegarde mémorisé : écriture directe (réactivation en un toucher si besoin)
+    if (dossierUtilisable() && !_dossierAutorise) await reactiverDossierSauvegarde();
+    if (dossierUtilisable() && _dossierAutorise) {
       try {
         await ecrireDansDossierDrive(nomJSON, blobJSON);
-        if (blobXLSX) await ecrireDansDossierDrive(nomXLSX, blobXLSX);
-        marquerExport();
+        marquerExport(); majEtatProtection();
         localStorage.setItem('driveConnected', 'true');
         majBoutonDrive();
-        toast('✅ Sauvegarde enregistrée dans Google Drive' + noteExcel, 'success');
+        toast('✅ Sauvegarde enregistrée dans le dossier', 'success');
         return;
       } catch(e) {
-        console.warn('[Drive] dossier inaccessible, passage au téléchargement', e);
+        console.warn('[Sauvegarde] dossier inaccessible, passage au partage', e);
         _dossierAutorise = false;
       }
     }
 
-    // 3b. Sinon : menu de partage (Android : Drive, e-mail…)
+    // 2. Menu de partage (tablette Android : Drive, e-mail…)
     if (partageFichiersPossible()) {
-      const fichiers = [new File([blobJSON], nomJSON, { type: 'application/json' })];
-      if (blobXLSX) fichiers.push(new File([blobXLSX], nomXLSX, { type: blobXLSX.type }));
-      const r = await partagerFichiers(fichiers);
-      if (r === 'ok') { marquerExport(); majEtatProtection(); toast('✅ Sauvegarde partagée' + noteExcel, 'success'); return; }
+      const r = await partagerFichiers([new File([blobJSON], nomJSON, { type: 'application/json' })]);
+      if (r === 'ok') { marquerExport(); majEtatProtection(); toast('✅ Sauvegarde partagée', 'success'); return; }
       if (r === 'annule') { toast('Partage annulé : aucune sauvegarde envoyée', 'error'); return; }
     }
-    // 3c. Sinon : téléchargement (JSON en premier)
+    // 3. Sinon : téléchargement
     telechargerBlob(blobJSON, nomJSON);
-    if (blobXLSX) {
-      await new Promise(r => setTimeout(r, 800));   // laisse le navigateur accepter le 2e fichier
-      telechargerBlob(blobXLSX, nomXLSX);
-    }
-    marquerExport();
-    toast('✅ Sauvegarde téléchargée' + (blobXLSX ? ' (JSON + Excel)' : '') + noteExcel, 'success');
+    marquerExport(); majEtatProtection();
+    toast('✅ Sauvegarde téléchargée', 'success');
   } catch(e) {
     console.error(e);
     toast('❌ Erreur pendant la sauvegarde', 'error');
@@ -8916,7 +8907,7 @@ async function exporterVersDrive() {
 }
 
 async function choisirDossierDrive() {
-  if (!('showDirectoryPicker' in window)) {
+  if (!dossierAutoPermis()) {
     toast('⚠ Non disponible sur cet appareil', 'error');
     return;
   }
@@ -8933,77 +8924,54 @@ async function choisirDossierDrive() {
   }
 }
 
+// Le bouton garde toujours le même libellé ; seule la ligne d'information change
 function majBoutonDrive() {
-  const btn     = document.getElementById('btnDrive');
-  const info    = document.getElementById('driveInfo');
+  const info       = document.getElementById('driveInfo');
   const btnChoisir = document.getElementById('btnChoisirDrive');
-  if (!btn) return;
-
-  const connecte   = localStorage.getItem('driveConnected') === 'true';
-  const folderName = localStorage.getItem('driveFolderName') || 'Google Drive';
-
-  if (connecte && _driveDirectoryHandle && _dossierAutorise) {
-    btn.style.background = '#1a73e8';
-    btn.innerHTML = `<span aria-hidden="true">☁️</span> Enregistrer dans Drive`;
-    if (info) info.textContent = `Dossier : ${folderName}`;
-    if (btnChoisir) btnChoisir.textContent = '📂 Changer de dossier';
-  } else if (connecte) {
-    btn.style.background = '#1a73e8';
-    btn.innerHTML = `<span aria-hidden="true">☁️</span> Exporter vers Drive`;
-    if (info) info.textContent = `Dossier "${folderName}" (cliquez pour ré-autoriser)`;
-    if (btnChoisir) btnChoisir.textContent = '📂 Changer de dossier';
-  } else if (partageFichiersPossible()) {
-    btn.style.background = 'var(--brique)';
-    btn.innerHTML = `📤 Partager la sauvegarde`;
-    if (info) info.textContent = 'Ouvre le menu de partage : Google Drive, e-mail, WhatsApp…';
-    if (btnChoisir) btnChoisir.textContent = '📂 Choisir un dossier';
-  } else {
-    btn.style.background = '#5f6368';
-    btn.innerHTML = `<span aria-hidden="true">☁️</span> Exporter vers Drive`;
-    if (info) info.textContent = 'Non configuré — choisissez un dossier Drive ci-dessous';
-    if (btnChoisir) btnChoisir.textContent = '📂 Choisir le dossier Drive';
+  if (btnChoisir) {
+    btnChoisir.style.display = dossierAutoPermis() ? '' : 'none';
+    btnChoisir.textContent = _driveDirectoryHandle ? '📂 Changer le dossier de sauvegarde automatique' : '📂 Choisir un dossier de sauvegarde automatique';
   }
+  if (!info) return;
+  if (dossierUtilisable() && _dossierAutorise) info.textContent = `Enregistre la sauvegarde (.json) dans le dossier « ${_driveDirectoryHandle.name} »`;
+  else if (dossierUtilisable()) info.textContent = `Dossier « ${_driveDirectoryHandle.name} » en pause : « Sauvegarder » le réactive`;
+  else if (partageFichiersPossible()) info.textContent = 'Envoie la sauvegarde (.json) dans le Drive de l\'association, par le menu de partage';
+  else info.textContent = 'Télécharge la sauvegarde (.json) dans cet appareil';
 }
 
 // ═══════════════════════════════════════════════════════════════════
 // RAPPEL EXPORT
 // ═══════════════════════════════════════════════════════════════════
+// Le bouton de l'accueil s'appelle toujours « Sauvegarder » : l'urgence est dite par le texte dessous
 function majRappelExport() {
   const reminder = document.getElementById('exportReminder');
   const sub      = document.getElementById('exportReminderSub');
   const btn      = reminder?.querySelector('.export-reminder-btn');
   if (!reminder) return;
+  if (btn) btn.textContent = 'Sauvegarder';
 
   const dernierISO = localStorage.getItem('dernierExport');
   if (!dernierISO) {
     reminder.className = 'export-reminder critique';
-    sub.textContent = 'Aucune sauvegarde effectuée — exportez maintenant !';
-    if (btn) btn.textContent = '📥 Exporter maintenant';
-    return;
-  }
-
-  const dernier    = new Date(dernierISO);
-  const maintenant = new Date();
-  const joursEcoules = Math.floor((maintenant - dernier) / (1000 * 60 * 60 * 24));
-  const dateFormatee = dernier.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
-
-  if (joursEcoules === 0) {
-    reminder.className = 'export-reminder';
-    sub.textContent = `Dernière sauvegarde : aujourd'hui · Vous êtes à jour ✓`;
-    if (btn) btn.textContent = 'Exporter';
-  } else if (joursEcoules <= 2) {
-    reminder.className = 'export-reminder urgent';
-    sub.textContent = `⚠ Dernière sauvegarde : ${dateFormatee} (il y a ${joursEcoules} jour${joursEcoules > 1 ? 's' : ''}) — sauvegardez aujourd'hui`;
-    if (btn) btn.textContent = '📥 Sauvegarder';
+    sub.textContent = '⛔ Aucune sauvegarde pour l\'instant — sauvegardez aujourd\'hui';
   } else {
-    reminder.className = 'export-reminder critique';
-    sub.textContent = `⛔ ${joursEcoules} jours sans sauvegarde — exportez maintenant !`;
-    if (btn) btn.textContent = '📥 Exporter maintenant';
+    const dernier    = new Date(dernierISO);
+    const joursEcoules = Math.floor((new Date() - dernier) / (1000 * 60 * 60 * 24));
+    const dateFormatee = dernier.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+    if (joursEcoules === 0) {
+      reminder.className = 'export-reminder';
+      sub.textContent = `Dernière sauvegarde : aujourd'hui · Vous êtes à jour ✓`;
+    } else if (joursEcoules <= 2) {
+      reminder.className = 'export-reminder urgent';
+      sub.textContent = `⚠ Dernière sauvegarde : ${dateFormatee} (il y a ${joursEcoules} jour${joursEcoules > 1 ? 's' : ''}) — sauvegardez aujourd'hui`;
+    } else {
+      reminder.className = 'export-reminder critique';
+      sub.textContent = `⛔ ${joursEcoules} jours sans sauvegarde — sauvegardez maintenant !`;
+    }
   }
-  if (typeof _driveDirectoryHandle !== 'undefined' && _driveDirectoryHandle && !_dossierAutorise) {
+  if (typeof _driveDirectoryHandle !== 'undefined' && dossierUtilisable() && !_dossierAutorise) {
     reminder.className = 'export-reminder urgent';
-    sub.textContent = '⏸ Sauvegarde automatique en pause — touchez « Réactiver »';
-    if (btn) btn.textContent = '▶ Réactiver';
+    sub.textContent = '⏸ Sauvegarde automatique en pause — touchez « Sauvegarder » pour la réactiver';
   }
 }
 
@@ -9259,13 +9227,7 @@ async function init() {
   const accueilDate = document.getElementById('accueilDate');
   if (accueilDate) accueilDate.textContent = '📅 ' + dateStr;
 
-  // Drive : détecter support et afficher état
-  if (!driveSupported()) {
-    const nonSupporte = document.getElementById('driveNonSupporte');
-    if (nonSupporte) nonSupporte.style.display = 'block';
-    const btnChoisir = document.getElementById('btnChoisirDrive');
-    if (btnChoisir) btnChoisir.style.display = 'none';
-  }
+  // Bouton « Sauvegarder » et choix d'un dossier (PC seulement)
   majBoutonDrive();
 
   // Rappel export, protection des données, sauvegarde automatique
